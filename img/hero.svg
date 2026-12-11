@@ -1,0 +1,323 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1300" width="1200" height="1300" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
+<title id="t">From 20+ platforms to one system: the Atlas architecture</title>
+<desc id="d">Before: twenty disconnected tools. Now: you talk to Claude; the lead, Atlas, hands work to subagents, follows rules and protocols, calls Python code that saves notes to GitHub, which syncs to an Obsidian vault and feeds a Databricks medallion whose Insights come back as notes. After: one interface, one system, about 84 percent less time.</desc>
+<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#172036"/></pattern>
+<linearGradient id="drop" gradientUnits="userSpaceOnUse" x1="0" y1="288" x2="0" y2="371"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#fb923c"/></linearGradient>
+<marker id="m-main" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#4ade80"/></marker>
+<marker id="a-you" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#fb923c"/></marker>
+<marker id="a-agent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#a78bfa"/></marker>
+<marker id="a-rule" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#f472b6"/></marker>
+<marker id="a-eng" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#22d3ee"/></marker>
+<marker id="a-data" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#fbbf24"/></marker>
+<marker id="a-surf" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#2dd4bf"/></marker>
+<marker id="a-lead" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#4ade80"/></marker>
+</defs>
+<rect width="1200" height="1300" fill="#0a0f1c"/><rect width="1200" height="1300" fill="url(#dots)"/>
+<text x="40" y="60" font-size="32" font-weight="800" fill="#e5e7eb" letter-spacing="-0.5">From <tspan fill="#f87171">20+ platforms</tspan> to <tspan fill="#4ade80">one system</tspan></text>
+<text x="40" y="88" font-size="12.5" fill="#7c8aa5">powered by the latest AI and data technology: <tspan fill="#e5e7eb">Claude · subagents · Python · pytest · GitHub · Databricks · Obsidian</tspan></text>
+<text x="40" y="130" font-size="10.5" fill="#f87171" font-weight="700" letter-spacing="2.4">BEFORE</text>
+<text x="108" y="130" font-size="9.5" fill="#7c8aa5">every job in a different place, nothing talks to anything</text>
+<g opacity=".78">
+<g transform="rotate(2.6 153 163)"><rect x="85" y="150" width="135" height="26" rx="8" fill="#0d1424" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 4"/><text x="96" y="167" font-size="11" opacity=".55">🎵</text><text x="116" y="167" font-size="11.5" fill="#94a3b8">YouTube Music</text></g>
+<g transform="rotate(-1.8 316 155)"><rect x="270" y="142" width="93" height="26" rx="8" fill="#0d1424" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 4"/><text x="281" y="160" font-size="11" opacity=".55">🤖</text><text x="301" y="160" font-size="11.5" fill="#94a3b8">ChatGPT</text></g>
+<g transform="rotate(2.8 473 155)"><rect x="426" y="142" width="93" height="26" rx="8" fill="#0d1424" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 4"/><text x="437" y="160" font-size="11" opacity=".55">▶️</text><text x="457" y="160" font-size="11.5" fill="#94a3b8">YouTube</text></g>
+<g transform="rotate(-4.1 619 164)"><rect x="565" y="151" width="107" height="26" rx="8" fill="#0d1424" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 4"/><text x="576" y="168" font-size="11" opacity=".55">📷</text><text x="596" y="168" font-size="11.5" fill="#94a3b8">Instagram</text></g>
+<g transform="rotate(4.2 763 168)"><rect x="720" y="155" width="86" height="26" rx="8" fill="#0d1424" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 4"/><text x="731" y="172" font-size="11" opacity=".55">🎬</text><text x="751" y="172" font-size="11.5" fill="#94a3b8">TikTok</text></g>
+<g transform="rotate(1.0 906 163)"><rect x="856" y="150" width="100" height="26" rx="8" fill="#0d1424" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 4"/><text x="867" y="168" font-size="11" opacity=".55">👥</text><text x="887" y="168" font-size="11.5" fill="#94a3b8">Facebook</text></g>
+<g transform="rotate(-4.4 1052 156)"><rect x="991" y="143" width="121" height="26" rx="8" fill="#0d1424" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 4"/><text x="1002" y="161" font-size="11" opacity=".55">🗺️</text><text x="1022" y="161" font-size="11.5" fill="#94a3b8">Google Maps</text></g>
+<g transform="rotate(1.3 152 205)"><rect x="81" y="192" width="142" height="26" rx="8" fill="#0d1424" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 4"/><text x="92" y="210" font-size="11" opacity=".55">📍</text><text x="112" y="210" font-size="11.5" fill="#94a3b8">Google My Maps</text></g>
+<g transform="rotate(1.5 288 205)"><rect x="248" y="192" width="79" height="26" rx="8" fill="#0d1424" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 4"/><text x="259" y="209" font-size="11" opacity=".55">📊</text><text x="279" y="209" font-size="11.5" fill="#94a3b8">Excel</text></g>
+<g transform="rotate(-2.0 425 204)"><rect x="357" y="191" width="135" height="26" rx="8" fill="#0d1424" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 4"/><text x="368" y="209" font-size="11" opacity=".55">📈</text><text x="388" y="209" font-size="11.5" fill="#94a3b8">Google Sheets</text></g>
+<g transform="rotate(4.5 591 212)"><rect x="524" y="199" width="135" height="26" rx="8" fill="#0d1424" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 4"/><text x="535" y="216" font-size="11" opacity=".55">✉️</text><text x="555" y="216" font-size="11.5" fill="#94a3b8">Apple Invites</text></g>
+<g transform="rotate(1.9 737 210)"><rect x="684" y="197" width="107" height="26" rx="8" fill="#0d1424" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 4"/><text x="695" y="214" font-size="11" opacity=".55">🧳</text><text x="715" y="214" font-size="11.5" fill="#94a3b8">Wanderlog</text></g>
+<g transform="rotate(-2.4 897 202)"><rect x="829" y="189" width="135" height="26" rx="8" fill="#0d1424" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 4"/><text x="840" y="207" font-size="11" opacity=".55">🔎</text><text x="860" y="207" font-size="11.5" fill="#94a3b8">Google Search</text></g>
+<g transform="rotate(-3.9 1056 202)"><rect x="1002" y="189" width="107" height="26" rx="8" fill="#0d1424" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 4"/><text x="1013" y="207" font-size="11" opacity=".55">📖</text><text x="1033" y="207" font-size="11.5" fill="#94a3b8">Wikipedia</text></g>
+<g transform="rotate(3.7 211 245)"><rect x="168" y="232" width="86" height="26" rx="8" fill="#0d1424" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 4"/><text x="179" y="249" font-size="11" opacity=".55">🖼️</text><text x="199" y="249" font-size="11.5" fill="#94a3b8">Photos</text></g>
+<g transform="rotate(4.3 342 249)"><rect x="302" y="236" width="79" height="26" rx="8" fill="#0d1424" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 4"/><text x="313" y="253" font-size="11" opacity=".55">📁</text><text x="333" y="253" font-size="11.5" fill="#94a3b8">Files</text></g>
+<g transform="rotate(-3.8 516 248)"><rect x="449" y="235" width="135" height="26" rx="8" fill="#0d1424" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 4"/><text x="460" y="252" font-size="11" opacity=".55">🛒</text><text x="480" y="252" font-size="11.5" fill="#94a3b8">shop websites</text></g>
+<g transform="rotate(2.5 682 251)"><rect x="632" y="238" width="100" height="26" rx="8" fill="#0d1424" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 4"/><text x="643" y="255" font-size="11" opacity=".55">💬</text><text x="663" y="255" font-size="11.5" fill="#94a3b8">chat app</text></g>
+<g transform="rotate(-3.7 847 246)"><rect x="804" y="233" width="86" height="26" rx="8" fill="#0d1424" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 4"/><text x="815" y="250" font-size="11" opacity=".55">📝</text><text x="835" y="250" font-size="11.5" fill="#94a3b8">Notion</text></g>
+<g transform="rotate(4.2 1011 247)"><rect x="958" y="234" width="107" height="26" rx="8" fill="#0d1424" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3 4"/><text x="969" y="251" font-size="11" opacity=".55">✍️</text><text x="989" y="251" font-size="11.5" fill="#94a3b8">GoodNotes</text></g>
+</g>
+<path d="M40,278 v2 q0,8 8,8 H1152 q8,0 8,-8 v-2" fill="none" stroke="#f87171" stroke-width="1.2" opacity=".75"/>
+<rect x="396.2" y="278.5" width="407.5" height="18.5" rx="4" fill="#0a0f1c"/>
+<text font-weight="700" x="600" y="292" font-size="12.5" fill="#f87171" text-anchor="middle">20+ platforms · 0 integrations · manual · inefficient</text>
+<path d="M100,288 V371" fill="none" stroke="url(#drop)" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M94,366 L100,377 L106,366 z" fill="#fb923c"/>
+<text x="122" y="326" font-size="10.5" fill="#4ade80" font-weight="700" letter-spacing="2.4">NOW · ATLAS</text>
+<text x="232" y="326" font-size="9.5" fill="#7c8aa5">one system · one interface · many integrations</text>
+<path d="M100,444 V506" fill="none" stroke="#4ade80" stroke-width="10" stroke-linecap="round" opacity=".13"/>
+<path d="M100,444 V506" fill="none" stroke="#4ade80" stroke-width="3.6" stroke-linecap="round" marker-end="url(#m-main)"/>
+<path d="M100,574 V660 Q100,700 140,700 H296" fill="none" stroke="#4ade80" stroke-width="10" stroke-linecap="round" opacity=".13"/>
+<path d="M100,574 V660 Q100,700 140,700 H296" fill="none" stroke="#4ade80" stroke-width="3.6" stroke-linecap="round" marker-end="url(#m-main)"/>
+<path d="M460,700 H606" fill="none" stroke="#4ade80" stroke-width="10" stroke-linecap="round" opacity=".13"/>
+<path d="M460,700 H606" fill="none" stroke="#4ade80" stroke-width="3.6" stroke-linecap="round" marker-end="url(#m-main)"/>
+<path d="M770,700 H916" fill="none" stroke="#4ade80" stroke-width="10" stroke-linecap="round" opacity=".13"/>
+<path d="M770,700 H916" fill="none" stroke="#4ade80" stroke-width="3.6" stroke-linecap="round" marker-end="url(#m-main)"/>
+<path d="M1000,745 V791" fill="none" stroke="#4ade80" stroke-width="10" stroke-linecap="round" opacity=".13"/>
+<path d="M1000,745 V791" fill="none" stroke="#4ade80" stroke-width="3.6" stroke-linecap="round" marker-end="url(#m-main)"/>
+<path d="M1000,841 V886" fill="none" stroke="#4ade80" stroke-width="10" stroke-linecap="round" opacity=".13"/>
+<path d="M1000,841 V886" fill="none" stroke="#4ade80" stroke-width="3.6" stroke-linecap="round" marker-end="url(#m-main)"/>
+<circle cx="127" cy="368" r="7.5" fill="none" stroke="#fb923c" stroke-width="1.2"/>
+<text x="127" y="371.5" font-size="9.5" fill="#fb923c" text-anchor="middle" font-weight="700">1</text>
+<text x="141" y="372" font-size="10.5" fill="#fb923c" font-weight="700" letter-spacing="1.6">INTERFACE</text>
+<rect x="32" y="380" width="136" height="64" rx="10" fill="#0d1424" stroke="#fb923c" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="100.0" y="403.5" font-size="13" fill="#e5e7eb" text-anchor="middle" font-weight="700">🧑 You</text>
+<text x="100.0" y="418.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">phone or laptop</text>
+<text x="100.0" y="431.5" font-size="9.5" fill="#7c8aa5" text-anchor="middle">plain words</text>
+<rect x="32" y="510" width="136" height="64" rx="10" fill="#0d1424" stroke="#fb923c" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="100.0" y="533.2" font-size="12.5" fill="#e5e7eb" text-anchor="middle" font-weight="700">💬 Claude chat</text>
+<text x="100.0" y="547.8" font-size="9.5" fill="#7c8aa5" text-anchor="middle">one conversation</text>
+<text x="100.0" y="561.2" font-size="9.5" fill="#7c8aa5" text-anchor="middle">for everything</text>
+<rect x="128" y="714" width="48" height="20" rx="6" fill="#0d1424" stroke="#4ade80" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="152" y="728" font-size="10" fill="#4ade80" text-anchor="middle">..log</text>
+<rect x="182" y="714" width="48" height="20" rx="6" fill="#0d1424" stroke="#4ade80" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="206" y="728" font-size="10" fill="#4ade80" text-anchor="middle">..ask</text>
+<rect x="236" y="714" width="48" height="20" rx="6" fill="#0d1424" stroke="#4ade80" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="260" y="728" font-size="10" fill="#4ade80" text-anchor="middle">..add</text>
+<text x="128" y="750" font-size="9.5" fill="#7c8aa5">quick commands</text>
+<rect x="292" y="647" width="176" height="106" rx="20" fill="#4ade80" opacity=".07"/>
+<rect x="300" y="655" width="160" height="90" rx="14" fill="#101a2e" stroke="#4ade80" stroke-width="2.2"/>
+<text x="380" y="691" font-size="21" fill="#4ade80" text-anchor="middle" font-weight="800">✦ Atlas</text>
+<text x="380" y="711" font-size="11.5" fill="#e5e7eb" text-anchor="middle" font-weight="700">the lead</text>
+<text x="380" y="728" font-size="9.5" fill="#7c8aa5" text-anchor="middle">Claude · orchestrator</text>
+<circle cx="187" cy="390" r="7.5" fill="none" stroke="#a78bfa" stroke-width="1.2"/>
+<text x="187" y="393.5" font-size="9.5" fill="#a78bfa" text-anchor="middle" font-weight="700">2</text>
+<text x="201" y="394" font-size="10.5" fill="#a78bfa" font-weight="700" letter-spacing="1.6">AGENTS</text>
+<text x="257.0" y="394" font-size="9.5" fill="#7c8aa5">one subagent, or several in parallel</text>
+<rect x="180" y="404" width="112" height="42" rx="8" fill="#0d1424" stroke="#a78bfa" stroke-width="1.1" stroke-dasharray="3 4"/>
+<text x="236.0" y="422.2" font-size="11" fill="#e5e7eb" text-anchor="middle" font-weight="700">🥊 Dempsey</text>
+<text x="236.0" y="436.8" font-size="9.5" fill="#7c8aa5" text-anchor="middle">striking coach</text>
+<rect x="300" y="404" width="112" height="42" rx="8" fill="#0d1424" stroke="#a78bfa" stroke-width="1.1" stroke-dasharray="3 4"/>
+<text x="356.0" y="422.2" font-size="11" fill="#e5e7eb" text-anchor="middle" font-weight="700">☕ Kulczycki</text>
+<text x="356.0" y="436.8" font-size="9.5" fill="#7c8aa5" text-anchor="middle">coffee brewer</text>
+<rect x="420" y="404" width="112" height="42" rx="8" fill="#0d1424" stroke="#a78bfa" stroke-width="1.1" stroke-dasharray="3 4"/>
+<text x="476.0" y="422.2" font-size="11" fill="#e5e7eb" text-anchor="middle" font-weight="700">🧭 Bourdain</text>
+<text x="476.0" y="436.8" font-size="9.5" fill="#7c8aa5" text-anchor="middle">trip scout</text>
+<rect x="540" y="404" width="50" height="42" rx="8" fill="#0d1424" stroke="#a78bfa" stroke-width="1.1" stroke-dasharray="3 4"/>
+<text x="565.0" y="422.2" font-size="11" fill="#a78bfa" text-anchor="middle" font-weight="700">+6</text>
+<text x="565.0" y="436.8" font-size="9.5" fill="#7c8aa5" text-anchor="middle">more</text>
+<text x="590" y="394" font-size="9.5" fill="#a78bfa" text-anchor="end">9 topic personas</text>
+<path d="M236,473 H565" fill="none" stroke="#a78bfa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236,473 V448" fill="none" stroke="#a78bfa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="236" cy="473" r="2.2" fill="#a78bfa"/>
+<path d="M356,473 V448" fill="none" stroke="#a78bfa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="356" cy="473" r="2.2" fill="#a78bfa"/>
+<path d="M476,473 V448" fill="none" stroke="#a78bfa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="476" cy="473" r="2.2" fill="#a78bfa"/>
+<path d="M565,473 V448" fill="none" stroke="#a78bfa" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="565" cy="473" r="2.2" fill="#a78bfa"/>
+<path d="M366,655 C366,624 311,628 311,592 V473" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M449,473 V592 C449,628 394,624 394,651" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4" marker-end="url(#a-agent)"/>
+<path d="M336,655 C336,600 242,612 242,556" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-agent)"/>
+<path d="M380,655 V556" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-agent)"/>
+<path d="M424,655 C424,600 518,612 518,556" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-agent)"/>
+<text x="180" y="492" font-size="9.5" fill="#a78bfa">core team</text>
+<rect x="180" y="500" width="124" height="52" rx="10" fill="#0d1424" stroke="#a78bfa" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="242.0" y="523.8" font-size="12" fill="#e5e7eb" text-anchor="middle" font-weight="700">🏛️ Aurelius</text>
+<text x="242.0" y="538.2" font-size="9.5" fill="#7c8aa5" text-anchor="middle">life coach</text>
+<rect x="318" y="500" width="124" height="52" rx="10" fill="#0d1424" stroke="#a78bfa" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="380.0" y="523.8" font-size="12" fill="#e5e7eb" text-anchor="middle" font-weight="700">📐 Vitruvius</text>
+<text x="380.0" y="538.2" font-size="9.5" fill="#7c8aa5" text-anchor="middle">architect</text>
+<rect x="456" y="500" width="124" height="52" rx="10" fill="#0d1424" stroke="#a78bfa" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="518.0" y="523.8" font-size="12" fill="#e5e7eb" text-anchor="middle" font-weight="700">📊 Bayes</text>
+<text x="518.0" y="538.2" font-size="9.5" fill="#7c8aa5" text-anchor="middle">data scientist</text>
+<text x="296" y="622" font-size="9.5" fill="#7c8aa5" text-anchor="end">hands work out</text>
+<text x="464" y="622" font-size="9.5" fill="#7c8aa5">views come back</text>
+<circle cx="625" cy="390" r="7.5" fill="none" stroke="#2dd4bf" stroke-width="1.2"/>
+<text x="625" y="393.5" font-size="9.5" fill="#2dd4bf" text-anchor="middle" font-weight="700">6</text>
+<text x="639" y="394" font-size="10.5" fill="#2dd4bf" font-weight="700" letter-spacing="1.6">INTEGRATIONS</text>
+<path d="M602,417 V596 C602,636 650,622 650,655" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M602,417 H618" fill="none" stroke="#2dd4bf" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="602" cy="417" r="2.2" fill="#2dd4bf"/>
+<rect x="618" y="404" width="168" height="26" rx="8" fill="#0d1424" stroke="#2dd4bf" stroke-width="1.1" stroke-dasharray="3 4"/>
+<text x="702.0" y="421.0" font-size="11" fill="#e5e7eb" text-anchor="middle" font-weight="700">▶️ YouTube</text>
+<path d="M602,449 H618" fill="none" stroke="#2dd4bf" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="602" cy="449" r="2.2" fill="#2dd4bf"/>
+<rect x="618" y="436" width="168" height="26" rx="8" fill="#0d1424" stroke="#2dd4bf" stroke-width="1.1" stroke-dasharray="3 4"/>
+<text x="702.0" y="453.0" font-size="11" fill="#e5e7eb" text-anchor="middle" font-weight="700">🎧 Spotify</text>
+<path d="M602,481 H618" fill="none" stroke="#2dd4bf" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="602" cy="481" r="2.2" fill="#2dd4bf"/>
+<rect x="618" y="468" width="168" height="26" rx="8" fill="#0d1424" stroke="#2dd4bf" stroke-width="1.1" stroke-dasharray="3 4"/>
+<text x="702.0" y="485.0" font-size="11" fill="#e5e7eb" text-anchor="middle" font-weight="700">📍 Google Maps</text>
+<path d="M602,513 H618" fill="none" stroke="#2dd4bf" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="602" cy="513" r="2.2" fill="#2dd4bf"/>
+<rect x="618" y="500" width="168" height="26" rx="8" fill="#0d1424" stroke="#2dd4bf" stroke-width="1.1" stroke-dasharray="3 4"/>
+<text x="702.0" y="517.0" font-size="11" fill="#e5e7eb" text-anchor="middle" font-weight="700">🔑 Google sign-in</text>
+<path d="M602,560 H618" fill="none" stroke="#2dd4bf" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="602" cy="560" r="2.2" fill="#2dd4bf"/>
+<rect x="618" y="532" width="168" height="56" rx="8" fill="#0d1424" stroke="#2dd4bf" stroke-width="1.1" stroke-dasharray="3 4"/>
+<text x="702.0" y="550.5" font-size="11" fill="#e5e7eb" text-anchor="middle" font-weight="700">🚪 atlas-app</text>
+<text x="702.0" y="565.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">public front door today</text>
+<text x="702.0" y="578.5" font-size="9.5" fill="#7c8aa5" text-anchor="middle"></text>
+<rect x="648" y="568" width="108" height="14" rx="7" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="702" y="578.5" font-size="8.5" fill="#94a3b8" text-anchor="middle" letter-spacing="0.3">full app: PLANNED</text>
+<circle cx="847" cy="390" r="7.5" fill="none" stroke="#fbbf24" stroke-width="1.2"/>
+<text x="847" y="393.5" font-size="9.5" fill="#fbbf24" text-anchor="middle" font-weight="700">5</text>
+<text x="861" y="394" font-size="10.5" fill="#fbbf24" font-weight="700" letter-spacing="1.6">DATA</text>
+<text x="901.0" y="394" font-size="9.5" fill="#7c8aa5">notes in, Insights back</text>
+<rect x="840" y="404" width="328" height="222" rx="14" fill="#fbbf24" fill-opacity=".03" stroke="#fbbf24" stroke-opacity=".4" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="854" y="425" font-size="11.5" fill="#fbbf24" font-weight="700">🧱 Databricks</text>
+<text x="854" y="440" font-size="9.5" fill="#7c8aa5">medallion</text>
+<path d="M972,655 C972,600 900,600 900,540" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-data)"/>
+<path d="M920,502 C930,480 945,474 956,470" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-data)"/>
+<path d="M1044,470 C1058,474 1072,482 1082,502" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-data)"/>
+<path d="M1112,535 C1118,548 1120,556 1120,568" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-data)"/>
+<path d="M1120,612 C1120,640 1042,622 1042,651" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4" marker-end="url(#a-data)"/>
+<rect x="858" y="505" width="84" height="30" rx="15" fill="#0d1424" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="874" cy="520" r="5" fill="#cd7f32"/>
+<text x="907" y="524" font-size="11" fill="#e5e7eb" text-anchor="middle" font-weight="700">bronze</text>
+<rect x="958" y="453" width="84" height="30" rx="15" fill="#0d1424" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="974" cy="468" r="5" fill="#cbd5e1"/>
+<text x="1007" y="472" font-size="11" fill="#e5e7eb" text-anchor="middle" font-weight="700">silver</text>
+<rect x="1058" y="505" width="84" height="30" rx="15" fill="#0d1424" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="1074" cy="520" r="5" fill="#fbbf24"/>
+<text x="1107" y="524" font-size="11" fill="#e5e7eb" text-anchor="middle" font-weight="700">gold</text>
+<rect x="1072" y="572" width="92" height="40" rx="10" fill="#0d1424" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="1118.0" y="596.2" font-size="11.5" fill="#e5e7eb" text-anchor="middle" font-weight="700">💡 Insights</text>
+<text x="1090" y="648" font-size="9.5" fill="#7c8aa5">back as notes</text>
+<text x="952" y="645" font-size="9.5" fill="#7c8aa5" text-anchor="end">every note</text>
+<rect x="610" y="655" width="160" height="90" rx="14" fill="#101a2e" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="690" y="690" font-size="15" fill="#22d3ee" text-anchor="middle" font-weight="800">⚙️ atlas code</text>
+<text x="690" y="709" font-size="11" fill="#e5e7eb" text-anchor="middle">Python · uv</text>
+<text x="690" y="726" font-size="9.5" fill="#7c8aa5" text-anchor="middle">exact, repeatable work</text>
+<rect x="920" y="655" width="160" height="90" rx="14" fill="#101a2e" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="1000" y="690" font-size="15" fill="#fbbf24" text-anchor="middle" font-weight="800">📦 GitHub repo</text>
+<text x="1000" y="709" font-size="11" fill="#e5e7eb" text-anchor="middle">the note store</text>
+<text x="1000" y="726" font-size="9.5" fill="#7c8aa5" text-anchor="middle">notes = the database</text>
+<rect x="488.1" y="679.5" width="89.8" height="15.5" rx="4" fill="#0a0f1c"/>
+<text x="533" y="690" font-size="9.5" fill="#7c8aa5" text-anchor="middle">calls the code</text>
+<rect x="809.5" y="679.5" width="67.0" height="15.5" rx="4" fill="#0a0f1c"/>
+<text x="843" y="690" font-size="9.5" fill="#7c8aa5" text-anchor="middle">atlas save</text>
+<circle cx="39" cy="786" r="7.5" fill="none" stroke="#f472b6" stroke-width="1.2"/>
+<text x="39" y="789.5" font-size="9.5" fill="#f472b6" text-anchor="middle" font-weight="700">3</text>
+<text x="53" y="790" font-size="10.5" fill="#f472b6" font-weight="700" letter-spacing="1.6">RULES + PROTOCOLS</text>
+<path d="M350,745 C350,775 290,770 290,796" fill="none" stroke="#f472b6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-rule)"/>
+<rect x="210" y="800" width="160" height="46" rx="10" fill="#0d1424" stroke="#f472b6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="290.0" y="820.8" font-size="12" fill="#e5e7eb" text-anchor="middle" font-weight="700">📘 Atlas skill</text>
+<text x="290.0" y="835.2" font-size="9.5" fill="#7c8aa5" text-anchor="middle">reads your words, decides</text>
+<path d="M290,846 C290,872 205,868 205,892" fill="none" stroke="#f472b6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-rule)"/>
+<path d="M290,846 C290,872 375,868 375,892" fill="none" stroke="#f472b6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-rule)"/>
+<rect x="125" y="896" width="160" height="46" rx="10" fill="#0d1424" stroke="#f472b6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="205.0" y="917.0" font-size="12" fill="#e5e7eb" text-anchor="middle" font-weight="700">📜 protocols</text>
+<text x="205.0" y="931.0" font-size="9" fill="#7c8aa5" text-anchor="middle">step-by-step script per job</text>
+<rect x="295" y="896" width="160" height="46" rx="10" fill="#0d1424" stroke="#f472b6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="375.0" y="917.0" font-size="12" fill="#e5e7eb" text-anchor="middle" font-weight="700">🧰 operators</text>
+<text x="375.0" y="931.0" font-size="9" fill="#7c8aa5" text-anchor="middle">helpers for every topic</text>
+<path d="M650,745 C650,775 580,770 580,796" fill="none" stroke="#f472b6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-rule)"/>
+<rect x="470" y="800" width="220" height="90" rx="10" fill="#0d1424" stroke="#f472b6" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="580.0" y="849.5" font-size="12" fill="#e5e7eb" text-anchor="middle" font-weight="700"></text>
+<text x="580" y="821" font-size="12" fill="#e5e7eb" text-anchor="middle" font-weight="700">🛡️ privacy guard</text>
+<text x="580" y="837" font-size="9.5" fill="#7c8aa5" text-anchor="middle">checks before every commit</text>
+<rect x="479" y="850" width="54" height="20" rx="6" fill="#101a2e" stroke="#2dd4bf" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="506.0" y="864" font-size="9.5" fill="#2dd4bf" text-anchor="middle">Shared</text>
+<rect x="539" y="850" width="66" height="20" rx="6" fill="#101a2e" stroke="#a78bfa" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="572.0" y="864" font-size="9.5" fill="#a78bfa" text-anchor="middle">Personal</text>
+<rect x="611" y="850" width="70" height="20" rx="6" fill="#101a2e" stroke="#f87171" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="646.0" y="864" font-size="9.5" fill="#f87171" text-anchor="middle">Private 🔒</text>
+<text x="580" y="883" font-size="9" fill="#7c8aa5" text-anchor="middle">Private never leaves the laptop</text>
+<path d="M740,745 V921" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-eng)"/>
+<circle cx="761" cy="908" r="7.5" fill="none" stroke="#22d3ee" stroke-width="1.2"/>
+<text x="761" y="911.5" font-size="9.5" fill="#22d3ee" text-anchor="middle" font-weight="700">4</text>
+<text x="775" y="912" font-size="10.5" fill="#22d3ee" font-weight="700" letter-spacing="1.6">ENGINE</text>
+<rect x="452" y="925" width="378" height="176" rx="14" fill="#22d3ee" fill-opacity=".03" stroke="#22d3ee" stroke-opacity=".4" stroke-width="1" stroke-dasharray="2 5"/>
+<rect x="466" y="939" width="170" height="44" rx="10" fill="#0d1424" stroke="#22d3ee" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="551.0" y="958.2" font-size="11" fill="#e5e7eb" text-anchor="middle" font-weight="700">🧾 structured logging</text>
+<text x="551.0" y="972.8" font-size="9.5" fill="#7c8aa5" text-anchor="middle">schema-validated notes</text>
+<rect x="646" y="939" width="170" height="44" rx="10" fill="#0d1424" stroke="#22d3ee" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="731.0" y="958.2" font-size="11" fill="#e5e7eb" text-anchor="middle" font-weight="700">🧪 pytest</text>
+<text x="731.0" y="972.8" font-size="9.5" fill="#7c8aa5" text-anchor="middle">1,250+ tests</text>
+<rect x="466" y="993" width="170" height="44" rx="10" fill="#0d1424" stroke="#22d3ee" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="551.0" y="1012.2" font-size="11" fill="#e5e7eb" text-anchor="middle" font-weight="700">🧼 clean test rooms</text>
+<text x="551.0" y="1026.8" font-size="9.5" fill="#7c8aa5" text-anchor="middle">leak-checked</text>
+<rect x="646" y="993" width="170" height="44" rx="10" fill="#0d1424" stroke="#22d3ee" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="731.0" y="1012.2" font-size="11" fill="#e5e7eb" text-anchor="middle" font-weight="700">🤖 GitHub Actions CI</text>
+<text x="731.0" y="1026.8" font-size="9.5" fill="#7c8aa5" text-anchor="middle">on every push</text>
+<text x="466" y="1059" font-size="9.5" fill="#22d3ee" font-weight="700">GitFlow</text>
+<text x="516" y="1059" font-size="9.5" fill="#7c8aa5">how code reaches you</text>
+<rect x="477" y="1067" width="88" height="22" rx="11" fill="#0d1424" stroke="#22d3ee" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="521.0" y="1082" font-size="10" fill="#e5e7eb" text-anchor="middle">batch branch</text>
+<path d="M567,1078 H577" fill="none" stroke="#22d3ee" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-eng)"/>
+<rect x="579" y="1067" width="58" height="22" rx="11" fill="#0d1424" stroke="#22d3ee" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="608.0" y="1082" font-size="10" fill="#e5e7eb" text-anchor="middle">develop</text>
+<path d="M639,1078 H649" fill="none" stroke="#22d3ee" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-eng)"/>
+<rect x="651" y="1067" width="40" height="22" rx="11" fill="#0d1424" stroke="#22d3ee" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="671.0" y="1082" font-size="10" fill="#e5e7eb" text-anchor="middle">main</text>
+<path d="M693,1078 H703" fill="none" stroke="#22d3ee" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-eng)"/>
+<rect x="705" y="1067" width="100" height="22" rx="11" fill="#0d1424" stroke="#22d3ee" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="755.0" y="1082" font-size="10" fill="#e5e7eb" text-anchor="middle">tagged release</text>
+<circle cx="1091" cy="808" r="7.5" fill="none" stroke="#2dd4bf" stroke-width="1.2"/>
+<text x="1091" y="811.5" font-size="9.5" fill="#2dd4bf" text-anchor="middle" font-weight="700">6</text>
+<text x="1105" y="812" font-size="10.5" fill="#2dd4bf" font-weight="700" letter-spacing="1.6">SURFACES</text>
+<rect x="930" y="795" width="140" height="46" rx="10" fill="#0d1424" stroke="#2dd4bf" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="1000.0" y="815.8" font-size="12" fill="#e5e7eb" text-anchor="middle" font-weight="700">🔄 laptop sync</text>
+<text x="1000.0" y="830.2" font-size="9.5" fill="#7c8aa5" text-anchor="middle">every 10 min</text>
+<rect x="920" y="890" width="160" height="60" rx="14" fill="#101a2e" stroke="#2dd4bf" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="1000" y="916" font-size="13.5" fill="#2dd4bf" text-anchor="middle" font-weight="800">💎 Obsidian vault</text>
+<text x="1000" y="934" font-size="9.5" fill="#7c8aa5" text-anchor="middle">where you read it all</text>
+<path d="M1000,950 V1038" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1000,1003 H992" fill="none" stroke="#2dd4bf" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1000,1003 H1008" fill="none" stroke="#2dd4bf" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1000" cy="1003" r="2.2" fill="#2dd4bf"/>
+<rect x="876" y="990" width="114" height="26" rx="8" fill="#0d1424" stroke="#2dd4bf" stroke-width="1.1" stroke-dasharray="3 4"/>
+<text x="933.0" y="1006.8" font-size="10.5" fill="#e5e7eb" text-anchor="middle" font-weight="700">🏠 Atlas Home</text>
+<rect x="1010" y="990" width="114" height="26" rx="8" fill="#0d1424" stroke="#2dd4bf" stroke-width="1.1" stroke-dasharray="3 4"/>
+<text x="1067.0" y="1006.8" font-size="10.5" fill="#e5e7eb" text-anchor="middle" font-weight="700">🧭 topic Hubs</text>
+<path d="M883,1038 H1117" fill="none" stroke="#2dd4bf" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M883,1038 V1054" fill="none" stroke="#2dd4bf" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="883" cy="1038" r="2.2" fill="#2dd4bf"/>
+<rect x="847" y="1056" width="72" height="24" rx="8" fill="#0d1424" stroke="#2dd4bf" stroke-width="1.1" stroke-dasharray="3 4"/>
+<text x="883.0" y="1071.5" font-size="10" fill="#e5e7eb" text-anchor="middle" font-weight="700">Library</text>
+<path d="M961,1038 V1054" fill="none" stroke="#2dd4bf" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="961" cy="1038" r="2.2" fill="#2dd4bf"/>
+<rect x="925" y="1056" width="72" height="24" rx="8" fill="#0d1424" stroke="#2dd4bf" stroke-width="1.1" stroke-dasharray="3 4"/>
+<text x="961.0" y="1071.5" font-size="10" fill="#e5e7eb" text-anchor="middle" font-weight="700">Practice</text>
+<path d="M1039,1038 V1054" fill="none" stroke="#2dd4bf" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1039" cy="1038" r="2.2" fill="#2dd4bf"/>
+<rect x="1003" y="1056" width="72" height="24" rx="8" fill="#0d1424" stroke="#2dd4bf" stroke-width="1.1" stroke-dasharray="3 4"/>
+<text x="1039.0" y="1071.5" font-size="10" fill="#e5e7eb" text-anchor="middle" font-weight="700">Pursuits</text>
+<path d="M1117,1038 V1054" fill="none" stroke="#2dd4bf" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1117" cy="1038" r="2.2" fill="#2dd4bf"/>
+<rect x="1081" y="1056" width="72" height="24" rx="8" fill="#0d1424" stroke="#2dd4bf" stroke-width="1.1" stroke-dasharray="3 4"/>
+<text x="1117.0" y="1071.5" font-size="10" fill="#e5e7eb" text-anchor="middle" font-weight="700">Journal</text>
+<text x="1000" y="1096" font-size="9.5" fill="#7c8aa5" text-anchor="middle">4 wings</text>
+<text x="40" y="1000" font-size="9.5" fill="#7c8aa5" font-weight="700" letter-spacing="1.6">HOW TO READ IT</text>
+<path d="M40,1020 H84" stroke="#4ade80" stroke-width="3.6" stroke-linecap="round" marker-end="url(#m-main)"/>
+<text x="100" y="1024" font-size="9.5" fill="#e5e7eb">main path: your words → your vault</text>
+<path d="M40,1044 H86" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-eng)"/>
+<text x="100" y="1048" font-size="9.5" fill="#e5e7eb">branch: who does what, in its layer colour</text>
+<path d="M40,1068 H86" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4" marker-end="url(#a-data)"/>
+<text x="100" y="1072" font-size="9.5" fill="#e5e7eb">comes back: views and Insights</text>
+<rect x="40" y="1085" width="46" height="14" rx="7" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="100" y="1096" font-size="9.5" fill="#e5e7eb">planned, not built yet</text>
+<path d="M40,1126 v2 q0,8 8,8 H1152 q8,0 8,-8 v-2" fill="none" stroke="#4ade80" stroke-width="1.2" opacity=".75"/>
+<rect x="471.2" y="1126.5" width="257.5" height="18.5" rx="4" fill="#0a0f1c"/>
+<text font-weight="700" x="600" y="1140" font-size="12.5" fill="#4ade80" text-anchor="middle">AFTER · what one system gives you</text>
+<rect x="32" y="1166" width="152" height="100" rx="12" fill="#0d1424" stroke="#4ade80" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="108.0" y="1200" font-size="26" fill="#4ade80" text-anchor="middle" font-weight="800">1</text>
+<text x="108.0" y="1217" font-size="11.5" fill="#e5e7eb" text-anchor="middle" font-weight="700">interface</text>
+<text x="108.0" y="1233" font-size="9.5" fill="#7c8aa5" text-anchor="middle">one chat, plain words</text>
+<rect x="196" y="1166" width="152" height="100" rx="12" fill="#0d1424" stroke="#4ade80" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="272.0" y="1200" font-size="26" fill="#4ade80" text-anchor="middle" font-weight="800">1</text>
+<text x="272.0" y="1217" font-size="11.5" fill="#e5e7eb" text-anchor="middle" font-weight="700">system</text>
+<text x="272.0" y="1233" font-size="9.5" fill="#7c8aa5" text-anchor="middle">one engine, one store</text>
+<rect x="360" y="1166" width="152" height="100" rx="12" fill="#0d1424" stroke="#4ade80" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="436.0" y="1200" font-size="26" fill="#4ade80" text-anchor="middle" font-weight="800">6+</text>
+<text x="436.0" y="1217" font-size="11.5" fill="#e5e7eb" text-anchor="middle" font-weight="700">integrations</text>
+<text x="436.0" y="1233" font-size="9.5" fill="#7c8aa5" text-anchor="middle">YouTube · Spotify</text>
+<text x="436.0" y="1246" font-size="9.5" fill="#7c8aa5" text-anchor="middle">Google Maps · more</text>
+<rect x="524" y="1166" width="152" height="100" rx="12" fill="#0d1424" stroke="#4ade80" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="600.0" y="1200" font-size="26" fill="#4ade80" text-anchor="middle" font-weight="800">−84%</text>
+<text x="600.0" y="1217" font-size="10" fill="#e5e7eb" text-anchor="middle" font-weight="700">time on the 5 big jobs</text>
+<text x="600.0" y="1233" font-size="9.5" fill="#7c8aa5" text-anchor="middle">≈79 h → ≈12 h</text>
+<text x="600.0" y="1246" font-size="9.5" fill="#7c8aa5" text-anchor="middle">(builder's estimates)</text>
+<rect x="688" y="1166" width="152" height="100" rx="12" fill="#0d1424" stroke="#4ade80" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="764.0" y="1197" font-size="17" fill="#4ade80" text-anchor="middle" font-weight="800">managed</text>
+<text x="764.0" y="1219" font-size="9.5" fill="#7c8aa5" text-anchor="middle">status · due dates</text>
+<text x="764.0" y="1232" font-size="9.5" fill="#7c8aa5" text-anchor="middle">nudges</text>
+<rect x="852" y="1166" width="152" height="100" rx="12" fill="#0d1424" stroke="#4ade80" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="928.0" y="1197" font-size="17" fill="#4ade80" text-anchor="middle" font-weight="800">AI coaches</text>
+<text x="928.0" y="1219" font-size="9.5" fill="#7c8aa5" text-anchor="middle">subagents that read</text>
+<text x="928.0" y="1232" font-size="9.5" fill="#7c8aa5" text-anchor="middle">your own notes</text>
+<rect x="1016" y="1166" width="152" height="100" rx="12" fill="#0d1424" stroke="#4ade80" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="1092.0" y="1197" font-size="17" fill="#4ade80" text-anchor="middle" font-weight="800">extendable</text>
+<text x="1092.0" y="1219" font-size="9.5" fill="#7c8aa5" text-anchor="middle">9 topics</text>
+<text x="1092.0" y="1232" font-size="9.5" fill="#7c8aa5" text-anchor="middle">on one engine</text>
+</svg>
