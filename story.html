@@ -9,9 +9,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Atlas · before and after</title>
   <meta name="claude:search" content="A long dark page of eight before-and-after panels showing personal workflows: the old way across many apps and spreadsheets on the left, and the same task done in one AI chat that saves to an Obsidian vault on the right. A testimonial or case-study page.">
+  <!-- The shared brand (colours, type, top bar, footer); this page's own style block below adds what only it needs. -->
+  <link rel="stylesheet" href="css/atlas.css">
   <!-- One small style block: dark like the panels, a centred column, pictures as wide as the screen allows. -->
   <style>
-    body { font-family: system-ui, sans-serif; background:#0f1014; color:#e6e6ea; margin:0; line-height:1.6; }
+    body { color:#e6e6ea; }  /* the brand's night blue and grid come from css/atlas.css */
     main { max-width: 64rem; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
     h1 { font-size: 2rem; margin: 0 0 .3rem; }
     .lead { color:#a8a8b3; margin: 0 0 1.5rem; max-width: 42rem; }
@@ -45,6 +47,8 @@
   </style>
 </head>
 <body>
+  <!-- The top bar, the same on every page (css/atlas.css, batch 93). -->
+  <div class="site-bar" role="navigation" aria-label="Atlas pages"><a class="mark" href="index.html"><b>✦</b> Atlas</a><a href="index.html">Home</a><a href="story.html" aria-current="page">Before and after</a><a href="features.html">What it can do</a><a href="privacy.html">Privacy</a></div>
 <main>
   <h1>Before and after Atlas</h1>
   <!-- The one-line promise, then how to read the panels. -->
@@ -74,14 +78,14 @@
   <h2 id="benefits">What changed, activity by activity</h2>
   <p class="kick">Left side, the old way. Right side, Atlas.</p>
   <!-- One section per activity: the panel picture (each panel carries its own title). -->
-  <section id="music"><img src="img/01-music.jpg" alt="Before: YouTube Music and a chatbot. After: one Atlas command adds the song." loading="lazy"></section>
-  <section id="watch"><img src="img/02-watch.jpg" alt="Before: a long Watch later list. After: Atlas Watch playlists." loading="lazy"></section>
-  <section id="trip"><img src="img/03-trip-combined.jpg" alt="Before: sheets, maps, Apple Invites and Wanderlog. After: Atlas trip planning." loading="lazy"></section>
-  <section id="map"><img src="img/05-nyc-music-map.jpg" alt="Before: a hand-made map from a book. After: Atlas builds the map." loading="lazy"></section>
-  <section id="home"><img src="img/06-home.jpg" alt="Before: home sheets and scans. After: the Atlas Home Hub." loading="lazy"></section>
-  <section id="coffee"><img src="img/07-coffee.jpg" alt="Before: a coffee tasting sheet. After: Atlas coffee notes." loading="lazy"></section>
-  <section id="training"><img src="img/08-training.jpg" alt="Before: calendars and notes. After: the Atlas drill scroll and coach." loading="lazy"></section>
-  <section id="studies"><img src="img/09-studies.jpg" alt="Before: notebooks. After: Atlas studies linked to practice." loading="lazy"></section>
+  <section id="music"><img src="img/01-music.webp" alt="Before: YouTube Music and a chatbot. After: one Atlas command adds the song." loading="lazy"></section>
+  <section id="watch"><img src="img/02-watch.webp" alt="Before: a long Watch later list. After: Atlas Watch playlists." loading="lazy"></section>
+  <section id="trip"><img src="img/03-trip-combined.webp" alt="Before: sheets, maps, Apple Invites and Wanderlog. After: Atlas trip planning." loading="lazy"></section>
+  <section id="map"><img src="img/05-nyc-music-map.webp" alt="Before: a hand-made map from a book. After: Atlas builds the map." loading="lazy"></section>
+  <section id="home"><img src="img/06-home.webp" alt="Before: home sheets and scans. After: the Atlas Home Hub." loading="lazy"></section>
+  <section id="coffee"><img src="img/07-coffee.webp" alt="Before: a coffee tasting sheet. After: Atlas coffee notes." loading="lazy"></section>
+  <section id="training"><img src="img/08-training.webp" alt="Before: calendars and notes. After: the Atlas drill scroll and coach." loading="lazy"></section>
+  <section id="studies"><img src="img/09-studies.webp" alt="Before: notebooks. After: Atlas studies linked to practice." loading="lazy"></section>
   <!-- Part 3: the summary, before and now side by side. -->
   <h2 id="summary">Before and now</h2>
   <div class="sum"><div class="hd was">BEFORE</div><div class="hd now">NOW</div><div class="c was"><big>20 tools</big>apps, sheets, notebooks and sites, each with its own copy</div><div class="c now"><big>1 system</big>one chat in, one Obsidian vault out</div><div class="c was"><big>0 integrations</big>nothing talked to anything; copy, paste, type it again</div><div class="c now"><big>Everything linked</big>a bean to its brews, a place to its trip, a study to what it made</div><div class="c was"><big>~79 hours</big>for 5 big jobs: a playlist, a watch list, a trip, a book map, a renovation</div><div class="c now"><big>~12 hours, −84%</big>the same 5 jobs, mostly reading and deciding</div><div class="c was"><big>Minutes, every time</big>per cup, per training session, per home check, typed on the laptop</div><div class="c now"><big>~10 seconds</big>one line in plain words, from the phone</div><div class="c was"><big>Unmanaged</big>no status, no due dates, no end; things got lost between apps</div><div class="c now"><big>Managed</big>a Hub per topic: status, due dates, what's next, nudges when idle</div><div class="c was"><big>No feedback</big>form checked only when a coach was there</div><div class="c now"><big>AI coaches built in</big>a striking coach, a brewer, a trip scout and planner, a study coach</div><div class="c was"><big>A new hobby = a new app</big>another sheet, another subscription, another system</div><div class="c now"><big>Extendable</big>9 topics on one engine; a new one plugs into the same chat, Hub and wings</div><div class="c was"><big>2 paid planners</big>for trips alone, on top of everything else</div><div class="c now"><big>Nothing extra to pay for</big>trips, invites and maps live in one trip note</div></div>
