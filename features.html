@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!-- features.html: the public "What Atlas can do" page.
+     What: a short tour of Atlas for someone new: how it works, what every Atlas has, and the
+     features you can pick. Why: Atlas is being shared with friends, and they need one page that
+     says what it is before they set anything up. It is written from the Features tab of the
+     private plan page, kept generic on purpose: example data only, no people, no repo names,
+     no keys and no install links (the plugin itself stays private). -->
+<html lang="en">
+<head>
+  <!-- Basic page settings: text encoding, phone-width layout, and the tab title. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Atlas can do</title>
+  <meta name="description" content="Atlas turns a line typed on your phone into tidy notes in your own repo, with coaches who answer from them.">
+  <!-- One style block, no outside fonts or scripts, so the page loads fast and tracks nobody.
+       The colours follow Atlas's own look: a dark navy page, dashed cards, one accent per card. -->
+  <style>
+    :root {
+      --bg: #0a0f1c; --raise: #111827; --line: #1f2a3d; --fg: #e5e7eb; --muted: #94a3b8;
+      --cyan: #22d3ee; --green: #34d399; --amber: #fbbf24; --purple: #a78bfa;
+      --pink: #f472b6; --orange: #fb923c; --red: #f87171;
+      --mono: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 system-ui, sans-serif; }
+    main { max-width: 64rem; margin: 0 auto; padding: 2.5rem 1.1rem 4rem; }
+    a { color: var(--cyan); }
+    h1 { font-size: 2rem; line-height: 1.2; margin: .2rem 0 .6rem; }
+    h2 { font-size: 1.15rem; margin: 2.6rem 0 .3rem; color: var(--c, var(--cyan)); }
+    h3 { font-size: 1rem; margin: 0; }
+    p { margin: .5rem 0; }
+    code { font-family: var(--mono); font-size: .86em; color: var(--green); background: rgba(52,211,153,.08);
+           border: 1px solid rgba(52,211,153,.25); border-radius: 4px; padding: 0 .3em; }
+    .kicker { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
+    .lede { color: var(--muted); max-width: 40rem; }
+    .sub { color: var(--muted); font-size: .92rem; margin-top: 0; }
+    /* The five steps: one row on a wide screen, a column on a phone. */
+    .steps { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .6rem;
+             grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); }
+    .steps li { border: 1.2px dashed var(--c); border-radius: 8px; padding: .7rem .8rem; background: var(--raise); }
+    .steps b { display: block; font-family: var(--mono); font-size: .8rem; color: var(--c); }
+    .steps span { font-size: .88rem; color: var(--muted); }
+    /* Cards: one feature each, one column on a phone, up to three on a desktop. */
+    .grid { display: grid; gap: .8rem; margin-top: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); }
+    .card { border: 1.2px dashed var(--c); border-radius: 8px; padding: .9rem 1rem; background: var(--raise); min-width: 0; }
+    .card h3 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .3rem .6rem; color: var(--c); }
+    .card p { font-size: .9rem; }
+    .row { font-size: .85rem; margin: .35rem 0 0; }
+    .row span { display: inline-block; min-width: 5.2rem; font-family: var(--mono); font-size: .68rem;
+                letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .pill { font-family: var(--mono); font-size: .68rem; font-weight: 600; letter-spacing: .04em; white-space: nowrap;
+            border: 1px solid var(--pc); color: var(--pc); border-radius: 999px; padding: 0 .55rem; }
+    .now { --pc: var(--green); } .later { --pc: var(--muted); } .core { --pc: var(--cyan); }
+    /* The setup menu, drawn as it looks in the chat. */
+    pre { font-family: var(--mono); font-size: .8rem; line-height: 1.6; background: #0d1424; border: 1px solid var(--line);
+          border-radius: 8px; padding: .9rem 1rem; overflow-x: auto; margin: 1rem 0 0; color: var(--fg); }
+    pre .m { color: var(--muted); } pre .g { color: var(--green); }
+    .note { border-left: 3px solid var(--amber); background: rgba(251,191,36,.06); border-radius: 0 6px 6px 0;
+            padding: .6rem .9rem; font-size: .9rem; margin-top: 1rem; }
+    footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+  </style>
+</head>
+<body>
+<main>
+
+  <!-- 1. What Atlas is, in two lines. -->
+  <span class="kicker">Atlas · what it can do</span>
+  <h1>Type one line on your phone. Atlas keeps the notebook.</h1>
+  <p class="lede">Atlas turns a plain sentence into a tidy, dated note in a private repository you own,
+    shows it as a life notebook, and gives you coaches who answer from your own notes, with the number of notes behind every answer.</p>
+
+  <!-- 2. How it works: the same five steps for every feature. -->
+  <h2 style="--c:var(--cyan)">How it works</h2>
+  <p class="sub">The same five steps, whatever you log.</p>
+  <ol class="steps">
+    <li style="--c:var(--orange)"><b>1 · You say it</b><span><code>..log coffee: Kenyan, V60, bright, loved it</code></span></li>
+    <li style="--c:var(--green)"><b>2 · Claude decides</b><span>which topic, which thing, which values</span></li>
+    <li style="--c:var(--purple)"><b>3 · The code files it</b><span>checked, then saved in one commit</span></li>
+    <li style="--c:var(--pink)"><b>4 · Your notebook shows it</b><span>a hub per topic, in Obsidian (optional)</span></li>
+    <li style="--c:var(--cyan)"><b>5 · Your repo keeps it</b><span>plain Markdown, your history, yours to take</span></li>
+  </ol>
+
+  <!-- 3. What every Atlas has. -->
+  <h2 style="--c:var(--green)">Every Atlas has</h2>
+  <p class="sub">Always on. You don't pick these.</p>
+  <div class="grid">
+    <div class="card" style="--c:var(--green)">
+      <h3>✍️ Logging from the phone</h3>
+      <p>One line becomes a dated note in the right topic, checked against that topic's fields. Fix or undo it the same way.</p>
+      <p class="row"><span>You type</span><code>..log</code> <code>..fix</code> <code>..undo</code></p>
+    </div>
+    <div class="card" style="--c:var(--cyan)">
+      <h3>🔎 Ask, add, advise</h3>
+      <p>Ask your notes for a fact or a list, add things from a photo or a link (shown to you first), and get advice that says how many notes it stands on.</p>
+      <p class="row"><span>You type</span><code>..ask</code> <code>..add</code> <code>..advise</code></p>
+    </div>
+    <div class="card" style="--c:var(--purple)">
+      <h3>🏛️ A life coach</h3>
+      <p>Your front door: a morning brief across everything you track, an evening review and a weekly practice. The role is fixed; the coach's name, voice and school are yours to choose.</p>
+    </div>
+    <div class="card" style="--c:var(--cyan)">
+      <h3>📐 An architect</h3>
+      <p>Say "note this" and a bug or an idea becomes an issue in your repo, with its context. It also keeps every page in the one Atlas look.</p>
+    </div>
+    <div class="card" style="--c:var(--pink)">
+      <h3>🔒 Privacy by design</h3>
+      <p>Your notes live in your own private repo. A guard checks every save, and anything in a folder named Private never leaves your computer.</p>
+    </div>
+    <div class="card" style="--c:var(--amber)">
+      <h3>💾 Backups</h3>
+      <p>A full checkpoint before a big change, checked by restoring it, so you can always go back.</p>
+    </div>
+  </div>
+
+  <!-- 4. Picking features: at the start, and any time later. -->
+  <h2 style="--c:var(--amber)">You pick what to turn on</h2>
+  <p class="sub">Each person sees only what they use, and nothing asks for an account you don't have.</p>
+  <p>At first setup Atlas shows a short menu and remembers your picks. Later you change them in the chat:</p>
+  <pre><span class="m">atlas init · what should your Atlas do?</span>
+
+  [x] 🎵 Curating music    needs Spotify Premium
+  [x] 🎬 Learning videos   needs a free Google Cloud key
+
+  <span class="m">More features join the menu one at a time.</span>
+
+<span class="g">..features</span>               <span class="m">what's on, what's off, what each needs</span>
+<span class="g">..features add music</span>     <span class="m">turn one on</span>
+<span class="g">..features remove music</span>  <span class="m">hide it; your notes are never deleted</span></pre>
+  <p class="note">Keys stay with you: in your own Claude settings or on your own computer, never in your repo. Obsidian is optional; without it your notes are still plain Markdown you can read anywhere.</p>
+
+  <!-- 5. The features themselves: two in the first menu, the rest coming later. -->
+  <h2 style="--c:var(--pink)">Features</h2>
+  <p class="sub">Two are in the first menu. The rest are built and join one at a time.</p>
+  <div class="grid">
+    <div class="card" style="--c:var(--green)">
+      <h3>🎵 Curating music <span class="pill now">first menu</span></h3>
+      <p>Listening rounds from your phone: a coach picks songs, Spotify plays them, one message rates them, and the next picks get better. Playlists go to Spotify in order.</p>
+      <p class="row"><span>Needs</span>Spotify Premium and a free Spotify developer app</p>
+    </div>
+    <div class="card" style="--c:var(--red)">
+      <h3>🎬 Learning videos <span class="pill now">first menu</span></h3>
+      <p>Three YouTube playlists of short learning videos, picked from what you're working on and what you're curious about. Mark one watched and the next round learns from it.</p>
+      <p class="row"><span>Needs</span>a free Google Cloud project (no billing)</p>
+    </div>
+    <div class="card" style="--c:var(--amber)">
+      <h3>☕ Coffee <span class="pill later">later</span></h3>
+      <p>A tasting per cup, your beans and recipes, a brewing coach and a cupping coach, and guided tastings and experiments.</p>
+      <p class="row"><span>Needs</span>nothing</p>
+    </div>
+    <div class="card" style="--c:var(--cyan)">
+      <h3>🗺️ Trip planning <span class="pill later">later</span></h3>
+      <p>Collect places, curate them in rounds, and get day plans with route links that open in Google Maps.</p>
+      <p class="row"><span>Needs</span>nothing</p>
+    </div>
+    <div class="card" style="--c:var(--orange)">
+      <h3>🥊 Martial arts <span class="pill later">later</span></h3>
+      <p>A few drills done a great many times: strikes counted for you, a drill of the day from a coach, drill scrolls and ranks that grow with every session.</p>
+      <p class="row"><span>Needs</span>nothing</p>
+    </div>
+    <div class="card" style="--c:var(--cyan)">
+      <h3>📚 Studies <span class="pill later">later</span></h3>
+      <p>Learning with an objective and an end: explore with Atlas as a coach, then close the study with a conclusion that becomes notes you keep.</p>
+      <p class="row"><span>Needs</span>nothing</p>
+    </div>
+    <div class="card" style="--c:var(--purple)">
+      <h3>📊 Insights <span class="pill later">later</span></h3>
+      <p>Findings from your notes every Sunday, each waiting until there are enough notes to say something true, with a data coach who tells you the one thing to log next.</p>
+      <p class="row"><span>Needs</span>a free Databricks workspace (optional)</p>
+    </div>
+  </div>
+
+  <!-- 6. The rules underneath. -->
+  <h2 style="--c:var(--purple)">The rules underneath</h2>
+  <div class="grid">
+    <div class="card" style="--c:var(--purple)">
+      <h3>Your words, your repo</h3>
+      <p>Every note is a plain Markdown file in a repository you own. Nothing is locked in a service.</p>
+    </div>
+    <div class="card" style="--c:var(--purple)">
+      <h3>Answers show their sources</h3>
+      <p>Advice says how many of your notes it stands on, and an average from too few notes is shown as uncertain.</p>
+    </div>
+    <div class="card" style="--c:var(--purple)">
+      <h3>No helper holds all three</h3>
+      <p>No part of Atlas ever has your private data, untrusted content and a way to send data out at the same time.</p>
+    </div>
+  </div>
+
+  <footer>
+    Atlas is a private project shared by invitation. It is not a public service and has no sign-up.
+    · <a href="index.html">Home</a> · <a href="privacy.html">Privacy policy</a>
+  </footer>
+</main>
+</body>
+</html>
