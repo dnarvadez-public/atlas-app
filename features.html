@@ -12,17 +12,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What Atlas can do</title>
   <meta name="description" content="Atlas turns a line typed on your phone into tidy notes in your own repo, with coaches who answer from them.">
+  <!-- The shared brand (colours, type, top bar, footer); this page's own style block below adds what only it needs. -->
+  <link rel="stylesheet" href="css/atlas.css">
   <!-- One style block, no outside fonts or scripts, so the page loads fast and tracks nobody.
        The colours follow Atlas's own look: a dark navy page, dashed cards, one accent per card. -->
   <style>
     :root {
-      --bg: #0a0f1c; --raise: #111827; --line: #1f2a3d; --fg: #e5e7eb; --muted: #94a3b8;
+      --bg: #0b1220; --raise: #111827; --line: #1f2a3d; --fg: #e5e7eb; --muted: #94a3b8;
       --cyan: #22d3ee; --green: #34d399; --amber: #fbbf24; --purple: #a78bfa;
       --pink: #f472b6; --orange: #fb923c; --red: #f87171;
       --mono: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 system-ui, sans-serif; }
+    body { color: var(--fg); }  /* background, grid and type from css/atlas.css */
     main { max-width: 64rem; margin: 0 auto; padding: 2.5rem 1.1rem 4rem; }
     a { color: var(--cyan); }
     h1 { font-size: 2rem; line-height: 1.2; margin: .2rem 0 .6rem; }
@@ -61,6 +63,8 @@
   </style>
 </head>
 <body>
+  <!-- The top bar, the same on every page (css/atlas.css, batch 93). -->
+  <div class="site-bar" role="navigation" aria-label="Atlas pages"><a class="mark" href="index.html"><b>✦</b> Atlas</a><a href="index.html">Home</a><a href="story.html">Before and after</a><a href="features.html" aria-current="page">What it can do</a><a href="privacy.html">Privacy</a></div>
 <main>
 
   <!-- 1. What Atlas is, in two lines. -->

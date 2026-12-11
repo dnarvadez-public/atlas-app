@@ -7,13 +7,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Atlas privacy policy</title>
-  <!-- The same small style block as the homepage. -->
+  <!-- The shared brand (colours, type, top bar, footer); this page's own style block below adds what only it needs. -->
+  <link rel="stylesheet" href="css/atlas.css">
+  <!-- This page's own style: one readable column. -->
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.6; }
-    a { color: #4a7bd0; }
+    main { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }   /* a readable column; colours from css/atlas.css */
   </style>
 </head>
 <body>
+  <!-- The top bar, the same on every page (css/atlas.css, batch 93). -->
+  <div class="site-bar" role="navigation" aria-label="Atlas pages"><a class="mark" href="index.html"><b>✦</b> Atlas</a><a href="index.html">Home</a><a href="story.html">Before and after</a><a href="features.html">What it can do</a><a href="privacy.html" aria-current="page">Privacy</a></div>
+  <main>
   <h1>Atlas privacy policy</h1>
   <p>Last updated 8 December 2026.</p>
   <!-- Who uses it: only the household that runs it. -->
@@ -39,5 +43,6 @@
   <p>You can remove Atlas's access at any time at
      <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
   <p><a href="index.html">Back to Atlas</a></p>
+  </main>
 </body>
 </html>
