@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- changelog.html: the public list of Atlas's product releases (Atlas 1, Atlas 1.1, ...).
+     What: one section per release, newest first, each with its big changes and its enhancements,
+     written for someone who uses Atlas, not for someone who builds it.
+     Why: Atlas ships in sets. A product release (Atlas 1.1, 1.2...) gathers a meaningful bundle of
+     big changes and enhancements; the engine's own version numbers (1.4.0, 1.8.0...) move underneath
+     and never get a release of their own here. This page is where a friend sees what changed.
+     Kept generic on purpose: no people, no repo names, no keys, no install links. -->
+<html lang="en">
+<head>
+  <!-- Basic page settings: text encoding, phone-width layout, and the tab title. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas changelog</title>
+  <meta name="description" content="What changed in each Atlas release, newest first.">
+  <!-- The shared brand (colours, type, top bar, footer); the style block below adds what only this page needs. -->
+  <link rel="stylesheet" href="css/atlas.css">
+  <!-- One style block, no outside fonts or scripts: the page loads fast and tracks nobody. -->
+  <style>
+    :root {
+      --bg: #0b1220; --raise: #111827; --line: #1f2a3d; --fg: #e5e7eb; --muted: #94a3b8;
+      --cyan: #22d3ee; --green: #34d399; --amber: #fbbf24; --purple: #a78bfa; --pink: #f472b6;
+      --mono: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { color: var(--fg); }  /* background, grid and type come from css/atlas.css */
+    main { max-width: 48rem; margin: 0 auto; padding: 2.5rem 1.1rem 4rem; }
+    a { color: var(--cyan); }
+    h1 { font-size: 2rem; line-height: 1.2; margin: .2rem 0 .6rem; }
+    h3 { font-size: .8rem; font-family: var(--mono); letter-spacing: .12em; text-transform: uppercase;
+         color: var(--muted); margin: 1.2rem 0 .4rem; }
+    code { font-family: var(--mono); font-size: .86em; color: var(--green); background: rgba(52,211,153,.08);
+           border: 1px solid rgba(52,211,153,.25); border-radius: 4px; padding: 0 .3em; }
+    .kicker { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
+    .lede { color: var(--muted); }
+    /* One release: a dashed card with its accent colour, as on the other Atlas pages. */
+    .release { border: 1.2px dashed var(--c); border-radius: 8px; background: var(--raise); padding: 1rem 1.1rem; margin-top: 1.6rem; }
+    .release h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; margin: 0; color: var(--c); font-size: 1.35rem; }
+    .release h2 small { font-family: var(--mono); font-size: .72rem; color: var(--muted); font-weight: 400; }
+    .release p { margin: .5rem 0; }
+    ul { margin: 0; padding-left: 1.1rem; }
+    li { margin: .35rem 0; font-size: .93rem; }
+    li b { color: var(--fg); }
+    .rule { border-left: 3px solid var(--amber); background: rgba(251,191,36,.06); border-radius: 0 6px 6px 0;
+            padding: .6rem .9rem; font-size: .9rem; margin-top: 1rem; }
+    footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <!-- The top bar, the same on every page (css/atlas.css, batch 93). -->
+  <div class="site-bar" role="navigation" aria-label="Atlas pages"><a class="mark" href="index.html"><b>✦</b> Atlas</a><a href="index.html">Home</a><a href="landscape.html">Landscape</a><a href="story.html">The Atlas way</a><a href="features.html">What it can do</a><a href="changelog.html" aria-current="page">Changelog</a><a href="privacy.html">Privacy</a></div>
+<main>
+
+  <span class="kicker">Atlas · changelog</span>
+  <h1>What changed, release by release</h1>
+  <p class="lede">Newest first. Each release is a set of big changes and enhancements.</p>
+  <!-- The release rule, in plain words. -->
+  <p class="rule">Atlas releases come in sets: a new number (1.1, 1.2…) only when there is a meaningful bundle
+    of big changes and enhancements, never for a small fix. Small fixes reach you in between, under the same release.</p>
+
+  <!-- Atlas 1.1: everything after Atlas 1, up to the issue sweep. -->
+  <section class="release" style="--c:var(--green)">
+    <h2>Atlas 1.1 <small>12 Dec 2026 · engine 1.4.0 to 1.8.0</small></h2>
+    <p>Atlas for a household: spaces with walls, food and money, a partner who logs too, and your everyday Claude project as a switchboard.</p>
+
+    <h3>Big changes</h3>
+    <ul>
+      <li><b>Spaces and walls.</b> Every notes repository is a space with one level: Main, Shared (a household), Personal (only you) or Private (never leaves your laptop). A topic takes its space's level, and one command makes a new shared space.</li>
+      <li><b>Coaches read only their shelf.</b> Each coach has a list of what it may read, and code checks every file it opens and every search it runs, before it runs.</li>
+      <li><b>Food and money.</b> Log a meal in plain words and get nutrition as a range from one fixed food composition table. Track your own spending and budget, and a household's shared expenses, splits and balance, all counted by code. Two new coaches: a nutritionist and a money manager.</li>
+      <li><b>A partner logs too.</b> A second person joins a shared space from their own phone and Claude account, with plain refusals for anything that isn't theirs.</li>
+      <li><b>Atlas in your Claude project.</b> The project chat becomes a one-line switchboard: say "I wanna brew" and you land in that coach's thread for the day.</li>
+      <li><b>Coaches with a school of thought.</b> Every coach carries who they are and which tradition they draw on, in every answer.</li>
+    </ul>
+
+    <h3>Enhancements</h3>
+    <ul>
+      <li><b>Named recipes.</b> A brew links its recipe by name (for example <code>V60 D15 W225 G30</code>), so changing your everyday recipe never rewrites old brews.</li>
+      <li><b>Every score in one row.</b> After a tasting, every score field shows in one wide table, a dash for each blank, so you send the missing ones in one message.</li>
+      <li><b>Active drills.</b> In martial arts training, the drills you work on now are called Active, and you choose how many may be active at once.</li>
+      <li><b>Atlas words.</b> Coaches use Atlas's own terms and say so when a word is just theirs.</li>
+      <li><b>A label on every reply.</b> Each reply opens with who answered, the topic and its space, and every topic has its own colour.</li>
+      <li><b>A one-time welcome</b> the first time you open Atlas, and <code>..help project</code> for setting up a project.</li>
+      <li><b>Faster and steadier.</b> Long playlists are matched against your notes in one read, and filing an idea works from any folder.</li>
+      <li><b>Docs in pictures.</b> How Atlas works, in eight chapters with diagrams, plus a Learn chapter for every tool underneath.</li>
+    </ul>
+  </section>
+
+  <!-- Atlas 1: the first edition for other people. -->
+  <section class="release" style="--c:var(--cyan)">
+    <h2>Atlas 1 <small>12 Dec 2026 · engine 1.3.0</small></h2>
+    <p>The first edition for other people: one plugin, your own notes repository, and the five pillars.</p>
+    <h3>What it brought</h3>
+    <ul>
+      <li><b>Seven everyday verbs:</b> <code>..log</code>, <code>..ask</code>, <code>..add</code>, <code>..fix</code> and <code>..undo</code>, <code>..advise</code>, <code>..review</code>, <code>..help</code>.</li>
+      <li><b>Topic kits</b> you pick with <code>..features</code>: coffee, music, watch, travel, training, studies, trading practice and home.</li>
+      <li><b>Your team:</b> a life coach at the front door, an architect who files your ideas, a data scientist for your insights, and a coach for each topic.</li>
+      <li><b>Your vault:</b> plain Markdown in a repository you own, with backups and a restore drill.</li>
+      <li><b>Tested before every release:</b> a quick test tier, an end-to-end tier with a made-up owner, and a frozen exam for the coaches.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Atlas is a private project shared by invitation. It is not a public service and has no sign-up.
+    · <a href="index.html">Home</a> · <a href="privacy.html">Privacy policy</a>
+  </footer>
+</main>
+</body>
+</html>
