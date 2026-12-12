@@ -48,26 +48,15 @@
 <main>
   <h1>The old way, the Atlas way</h1>
   <!-- The one-line promise, then how to read the panels. -->
-  <p class="lead">Eight things one person used to do across twenty tools, sheets and notebooks, and what they look like now:
-     one Claude chat that saves everything to an Obsidian vault. Left side, the old way. Right side, Atlas.</p>
+  <p class="lead">One person, eight everyday jobs, twenty tools that never talked to each other. Each panel shows the same job twice:
+     on the left the old way, by hand across apps and sheets; on the right the Atlas way, one line in a Claude chat that lands in an Obsidian vault.</p>
   <!-- Jump links, one per panel, so a phone reader can skip ahead. -->
   <nav>
-    <a href="#how">How it's built</a><a href="#summary">Summary</a>
     <a href="#music">Music</a><a href="#watch">Watch later</a><a href="#trip">Trips</a><a href="#map">Book to map</a>
     <a href="#home">Home</a><a href="#coffee">Coffee</a><a href="#training">Training</a><a href="#studies">Studies</a>
+    <a href="#summary">Summary</a><a href="#how">How it's built</a>
   </nav>
-  <!-- Part 1: how Atlas is built, in six small cards. (The hero and hub pictures moved to the engine's docs/story/, 11 Dec 2026.) -->
-  <h2 id="how">How Atlas is built</h2>
-  <p class="kick">You talk in plain words. ✦ Atlas, the lead, answers or hands the job to a persona subagent, a manager for each area. Small tested programs file the result in exactly the right place, and everything lands as notes in one Obsidian vault.</p>
-  <div class="grid">
-    <div><b>Claude decides what, the code decides where</b>The AI handles judgement; exact, repeatable work is code with tests, so nothing gets filed by guesswork.</div>
-    <div><b>One vault, four wings</b>Every topic has the same Hub and the same wings: Library, Practice, Pursuits, Journal. Learn one, know them all.</div>
-    <div><b>Persona subagents as managers</b>12 personas, each with a job: a striking coach, a brewer, a trip scout and planner, an architect who reviews Atlas itself.</div>
-    <div><b>Private by design</b>Three levels: shared, personal and private. Private folders never leave the laptop, and a guard checks every save.</div>
-    <div><b>One look everywhere</b>Pages are generated from shared code, so music, coffee, home and travel all look and work alike.</div>
-    <div><b>Built step by step</b>Small batches, each designed, built, tried for real, then released, with a written walkthrough for every one.</div>
-  </div>
-  <!-- Part 2: the benefits, one panel per activity. -->
+  <!-- Part 1: the benefits, one panel per activity. -->
   <h2 id="benefits">What changed, activity by activity</h2>
   <p class="kick">Left side, the old way. Right side, Atlas.</p>
   <!-- One section per activity: the panel picture (each panel carries its own title). -->
@@ -79,10 +68,21 @@
   <section id="coffee"><img src="img/07-coffee.webp" alt="Before: a coffee tasting sheet. After: Atlas coffee notes." loading="lazy"></section>
   <section id="training"><img src="img/08-training.webp" alt="Before: calendars and notes. After: the Atlas drill scroll and coach." loading="lazy"></section>
   <section id="studies"><img src="img/09-studies.webp" alt="Before: notebooks. After: Atlas studies linked to practice." loading="lazy"></section>
-  <!-- Part 3: the summary, before and now side by side. -->
+  <!-- Part 2: the summary, before and now side by side. -->
   <h2 id="summary">Before and now</h2>
   <div class="sum"><div class="hd was">BEFORE</div><div class="hd now">NOW</div><div class="c was"><big>20 tools</big>apps, sheets, notebooks and sites, each with its own copy</div><div class="c now"><big>1 system</big>one chat in, one Obsidian vault out</div><div class="c was"><big>0 integrations</big>nothing talked to anything; copy, paste, type it again</div><div class="c now"><big>Everything linked</big>a bean to its brews, a place to its trip, a study to what it made</div><div class="c was"><big>~79 hours</big>for 5 big jobs: a playlist, a watch list, a trip, a book map, a renovation</div><div class="c now"><big>~12 hours, −84%</big>the same 5 jobs, mostly reading and deciding</div><div class="c was"><big>Minutes, every time</big>per cup, per training session, per home check, typed on the laptop</div><div class="c now"><big>~10 seconds</big>one line in plain words, from the phone</div><div class="c was"><big>Unmanaged</big>no status, no due dates, no end; things got lost between apps</div><div class="c now"><big>Managed</big>a Hub per topic: status, due dates, what's next, nudges when idle</div><div class="c was"><big>No feedback</big>form checked only when a coach was there</div><div class="c now"><big>AI coaches built in</big>a striking coach, a brewer, a trip scout and planner, a study coach</div><div class="c was"><big>A new hobby = a new app</big>another sheet, another subscription, another system</div><div class="c now"><big>Extendable</big>9 topics on one engine; a new one plugs into the same chat, Hub and wings</div><div class="c was"><big>2 paid planners</big>for trips alone, on top of everything else</div><div class="c now"><big>Nothing extra to pay for</big>trips, invites and maps live in one trip note</div></div>
   <p class="stack2">Hours are the builder's estimates, summed from the panels above. Built on Claude, Obsidian, GitHub, Python and Databricks.</p>
+  <!-- Part 3: how Atlas is built, in six small cards, for the curious (after the results: story first, 12 Dec 2026). (The hero and hub pictures moved to the engine's docs/story/, 11 Dec 2026.) -->
+  <h2 id="how">How Atlas is built</h2>
+  <p class="kick">You talk in plain words. ✦ Atlas, the lead, answers or hands the job to a persona subagent, a manager for each area. Small tested programs file the result in exactly the right place, and everything lands as notes in one Obsidian vault.</p>
+  <div class="grid">
+    <div><b>Claude's intuition + deterministic routing</b>Claude handles judgement: what you meant. Exact, repeatable work is code with tests: where it goes. Nothing gets filed by guesswork.</div>
+    <div><b>One vault, four wings</b>Every topic has the same Hub and the same wings: Library, Practice, Pursuits, Journal. Learn one, know them all.</div>
+    <div><b>Experts who coach</b>12 personas, each with a job: a striking coach, a brewer, a trip scout and planner, an architect who reviews Atlas itself.</div>
+    <div><b>Privacy layers</b>Four layers: shared, household, personal and private. Private folders never leave the laptop, and a guard checks every save.</div>
+    <div><b>One look everywhere</b>Pages are generated from shared code, so music, coffee, home and travel all look and work alike.</div>
+    <div><b>Built step by step</b>Small batches, each designed, built, tried for real, then released, with a written walkthrough for every one.</div>
+  </div>
   <footer>Times are the builder's estimates of the same work, before and after. <a href="index.html">Atlas home</a></footer>
 </main>
 </body>
