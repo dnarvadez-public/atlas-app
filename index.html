@@ -1,87 +1,90 @@
 <!DOCTYPE html>
-<!-- The home page of Atlas (batch 93, 12 Dec 2026): the Atlas Landscape on one screen, with the way
-     into the story, the motion page and the features; then the five pillars (12 Dec 2026). Why it exists: it is the public front door,
-     and Google asks every published sign-in app for a homepage that says what the app is and links
-     its privacy policy (Branding › Application home page). Both stay in the footer below. -->
+<!-- The home page of Atlas. Since 12 Dec 2026 (owner's layout): the promise with Atlas flow as the centrepiece,
+     a slim old way → Atlas way strip, four pillar cards, then ways to go deeper. The full Landscape moved to
+     its own tab (landscape.html). Why it exists: it is the public front door, and Google asks every published
+     sign-in app for a homepage that says what the app is and links its privacy policy (Branding › Application
+     home page). Both stay in the footer below. -->
 <html lang="en">
 <head>
   <!-- Basic page settings: text encoding, phone-width layout, the tab title and a search summary. -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Atlas</title>
-  <meta name="description" content="Atlas: your life, logged in plain words. Filed, linked and counted for you.">
+  <meta name="description" content="Atlas: say it once, in plain words. Filed, coached and counted, in a vault you own.">
   <!-- The shared brand (colours, type, top bar, footer). -->
   <link rel="stylesheet" href="css/atlas.css">
-  <!-- What only this page needs: the title block and the Landscape filling the screen's width. -->
   <style>
     main { max-width: 1240px; margin: 0 auto; padding: 1.6rem 1rem 0; }
-    .lead h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 .4rem; }
+    .lead h1 { font-size: clamp(1.7rem, 4.6vw, 2.9rem); margin: 0 0 .4rem; }
     .lead h1 b { color: var(--green); }
-    .lead p { color: var(--muted); max-width: 44rem; margin: 0 0 1.1rem; font-size: 1.05rem; }
-    .ways { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.4rem; }
-    /* The Landscape is wide (1920 × 1080): on a phone it scrolls sideways instead of shrinking to unreadable. */
-    .land { overflow-x: auto; border-radius: 14px; border: 1px dashed var(--line); background: var(--panel); }
-    .land img { display: block; width: 100%; min-width: 760px; height: auto; }
+    .lead p { color: var(--muted); max-width: 46rem; margin: 0 0 1.1rem; font-size: 1.05rem; }
+    /* Atlas flow: the animation, framed; its height follows the view (Simple is shorter than Detailed). */
+    .flow { border: 1px dashed var(--line); border-radius: 14px; overflow-x: auto; background: #0a0f1c; }
+    /* On a phone the picture keeps a readable size and slides sideways, like the Landscape. */
+    .flow iframe { display: block; width: 100%; min-width: 760px; border: 0; aspect-ratio: 1650 / 750; }
     .hint { color: var(--muted); font-size: .8rem; margin: .5rem 0 0; }
-    /* The five pillars: one card each, coloured like its number in the Landscape. */
-    h2 { font-size: 1.25rem; margin: 2rem 0 .3rem; }
-    .kick { color: var(--muted); margin: 0 0 1rem; max-width: 44rem; }
+    /* The old way → the Atlas way, one slim strip. */
+    .strip { display: grid; grid-template-columns: 1fr auto 1fr; gap: .8rem; align-items: center; margin: 1.6rem 0;
+      font-family: var(--mono); font-size: .92rem; }
+    .strip div { border-radius: 12px; padding: .8rem 1rem; }
+    .strip .was { border: 1px dashed #f87171; color: #fca5a5; background: #1a0e14; }
+    .strip .now { border: 1px solid var(--green); color: var(--ink); background: #0b1f17; }
+    .strip b { display: block; font-size: .78rem; letter-spacing: .12em; margin-bottom: .2rem; }
+    .strip .was b { color: #f87171; } .strip .now b { color: var(--green); }
+    .strip .arrow { color: var(--green); font-size: 1.4rem; }
+    @media (max-width: 640px) { .strip { grid-template-columns: 1fr; } .strip .arrow { text-align: center; transform: rotate(90deg); } }
+    /* The four pillars: one card each, an icon, a line or two, and where to read more. */
+    h2 { font-size: 1.25rem; margin: 0 0 .8rem; }
     .pillars { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: .8rem;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
-    .pillars li { background: var(--panel); border: 1px dashed var(--c); border-radius: 12px; padding: .9rem 1rem; }
-    .pillars .n { font-family: var(--mono); color: var(--c); font-size: .8rem; }
-    .pillars h3 { margin: .2rem 0 .35rem; font-size: 1.02rem; color: var(--c); }
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .pillars a { display: block; height: 100%; box-sizing: border-box; text-decoration: none; color: var(--ink);
+      background: var(--panel); border: 1px dashed var(--c); border-radius: 12px; padding: 1rem; }
+    .pillars a:hover, .pillars a:focus-visible { border-style: solid; }
+    .pillars svg { color: var(--c); }
+    .pillars h3 { margin: .5rem 0 .35rem; font-size: 1.02rem; color: var(--c); }
     .pillars h3 .claude { color: #d97757; } .pillars h3 .routing { color: #22d3ee; } .pillars h3 .plus { color: var(--ink); }
-    .pillars p { margin: 0 0 .5rem; font-size: .93rem; }
-    .pillars code { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
-    .then { display: grid; gap: .3rem; margin: 0 0 1.2rem; font-family: var(--mono); font-size: .92rem; }
-    .then .was { color: #f87171; } .then .now { color: var(--green); }
+    .pillars p { margin: 0 0 .6rem; font-size: .93rem; color: #cbd5e1; }
+    .pillars .more { font-family: var(--mono); font-size: .8rem; color: var(--c); }
+    .ways { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1rem; }
   </style>
 </head>
 <body>
   <!-- The top bar, the same on every page. -->
-  <div class="site-bar" role="navigation" aria-label="Atlas pages"><a class="mark" href="index.html"><b>✦</b> Atlas</a><a href="index.html" aria-current="page">Home</a><a href="motion.html">In motion</a><a href="story.html">The Atlas way</a><a href="features.html">What it can do</a><a href="privacy.html">Privacy</a></div>
+  <div class="site-bar" role="navigation" aria-label="Atlas pages"><a class="mark" href="index.html"><b>✦</b> Atlas</a><a href="index.html" aria-current="page">Home</a><a href="landscape.html">Landscape</a><a href="story.html">The Atlas way</a><a href="features.html">What it can do</a><a href="privacy.html">Privacy</a></div>
   <main>
-    <!-- The story in three beats: the problem, the turn, the promise. Then the ways in. -->
+    <!-- 1. The promise, then Atlas flow: what happens to one line you say. -->
     <div class="lead">
-      <h1><b>✦</b> Atlas</h1>
-      <p>Your life, logged in plain words. Filed, linked and counted for you.</p>
-      <div class="then">
-        <span class="was">Before: 20+ apps, sheets and notebooks. Nothing linked. Everything by hand.</span>
-        <span class="now">Now: one chat. Say it once; it lands in the right note, and experts who read your notes coach you.</span>
-      </div>
-      <div class="ways"><a class="btn go" href="story.html">See the Atlas way</a><a class="btn alt" href="motion.html">Watch it move</a><a class="btn alt" href="features.html">What Atlas can do</a></div>
+      <h1><b>✦</b> Say it once. Atlas does the rest.</h1>
+      <p>One line in a Claude chat becomes a note in the right place, read by experts who coach you, kept in layers you control, and counted into insights. Watch a day of notes flow through.</p>
     </div>
-    <!-- The five pillars: what Atlas promises, each with one real example. Numbered like the Landscape. -->
-    <h2>Five things Atlas does for you</h2>
-    <p class="kick">Everything else is how they are built.</p>
+    <div class="flow"><iframe id="flow" src="flow.html" title="Atlas flow: notes travel from you, through Claude's intuition and deterministic routing, into your Obsidian vault" loading="eager"></iframe></div>
+    <p class="hint">Simple or Detailed, and the speed, at the top right of the picture (on a phone, slide it sideways). <a href="flow.html">Open it full screen</a>.</p>
+    <!-- 2. The old way → the Atlas way, in one strip. -->
+    <div class="strip">
+      <div class="was"><b>THE OLD WAY</b>20+ apps, sheets and notebooks · nothing linked · all by hand</div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="now"><b>THE ATLAS WAY</b>1 chat · every note filed and linked · about 84% less time*</div>
+    </div>
+    <!-- 3. The four pillars, each linking deeper. -->
+    <h2>What Atlas does for you</h2>
     <ul class="pillars">
-      <li style="--c:var(--green)"><span class="n">1</span>
+      <li style="--c:var(--green)"><a href="story.html"><svg class="lucide lucide-route" xmlns="http://www.w3.org/2000/svg" width="26" height="26" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /> </svg>
         <h3><span class="claude">Claude's intuition</span> <span class="plus">+</span> <span class="routing">deterministic routing</span></h3>
-        <p>Say it once, in plain words. Claude understands what you mean; the code files it the same way, every time. You never pick a folder.</p>
-        <code>..log coffee: Kiambu, warm, loved it</code></li>
-      <li style="--c:var(--violet)"><span class="n">2</span>
-        <h3>Your experts</h3>
-        <p>A brewer, a selector, a striking coach, a life coach. They read your own notes, then advise and coach, instead of guessing.</p>
-        <code>..trainer what should I drill today?</code></li>
-      <li style="--c:var(--pink)"><span class="n">3</span>
-        <h3>Topic kits</h3>
-        <p>Every interest arrives ready-made: what to log, templates, views and an expert. Start a new one in a line.</p>
-        <code>Coffee · Music · Watch · Studies · Martial Arts</code></li>
-      <li style="--c:var(--teal)"><span class="n">4</span>
-        <h3>Privacy layers</h3>
-        <p>Shared, household, personal, private. You choose who sees each note, and a guard checks every save. Private never leaves the laptop.</p>
-        <code>shared → household → personal → private</code></li>
-      <li style="--c:var(--amber)"><span class="n">5</span>
-        <h3>Insights</h3>
-        <p>The notes you already write come back as answers: what you liked most, how often, what changed. No spreadsheet.</p>
-        <code>..ask which Kenyan did I like most?</code></li>
+        <p>Claude understands what you mean. The code files it the same way, every time. You never pick a folder.</p><span class="more">The Atlas way →</span></a></li>
+      <li style="--c:var(--violet)"><a href="features.html"><svg class="lucide lucide-sparkles" xmlns="http://www.w3.org/2000/svg" width="26" height="26" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /> </svg>
+        <h3>An expert team that coaches you</h3>
+        <p>A brewer, a selector, a striking coach, a life coach. They read your notes, then advise. Every interest comes with its own.</p><span class="more">What it can do →</span></a></li>
+      <li style="--c:var(--teal)"><a href="landscape.html"><svg class="lucide lucide-shield" xmlns="http://www.w3.org/2000/svg" width="26" height="26" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> </svg>
+        <h3>Your data, in privacy layers</h3>
+        <p>Shared, household, personal, private. You choose who sees each note; a guard checks every save.</p><span class="more">Landscape →</span></a></li>
+      <li style="--c:var(--amber)"><a href="features.html"><svg class="lucide lucide-chart-line" xmlns="http://www.w3.org/2000/svg" width="26" height="26" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="m19 9-5 5-4-4-3 3" /> </svg>
+        <h3>Insights from your own notes</h3>
+        <p>What you liked most, how often, what changed. The notes you already write come back as answers.</p><span class="more">What it can do →</span></a></li>
     </ul>
-    <p class="kick">All five land in your own Obsidian vault: plain notes, one look, yours to keep.</p>
-    <h2>The whole of Atlas, in one picture</h2>
-    <!-- The Atlas Landscape: the whole of Atlas in one picture, drawn from the engine's landscape.yml. -->
-    <div class="land"><img src="img/landscape.svg" width="1920" height="1080" alt="The Atlas Landscape. Before: every job in a different app. After: one chat. Your words go through five stations: you, your team of expert personas, the Atlas engine, your data in privacy layers, and your Obsidian vault. Along the bottom, every capability Atlas offers."></div>
-    <p class="hint">The whole of Atlas in one screen. On a phone, slide it sideways.</p>
+    <!-- 4. Go deeper. -->
+    <h2>Go deeper</h2>
+    <div class="ways"><a class="btn go" href="story.html">The Atlas way, job by job</a><a class="btn alt" href="landscape.html">The whole Landscape</a><a class="btn alt" href="features.html">What Atlas can do</a></div>
+    <p class="hint">* The builder's estimate across the five biggest jobs, shown panel by panel in The Atlas way.</p>
   </main>
   <!-- The footer: Google's homepage check reads these two sentences and the privacy link, so they stay. -->
   <footer class="site-foot">
@@ -89,5 +92,21 @@
     <p>Atlas uses Google sign-in for one thing only: to keep a few private YouTube playlists of learning videos on the signed-in person's own YouTube account.</p>
     <p><a href="privacy.html">Privacy policy</a></p>
   </footer>
+  <!-- Fit the frame to the view: Simple (1650 × 750) and Detailed (1920 × 1080) have different shapes. -->
+  <script>
+    const frame = document.getElementById("flow");
+    function fit() {
+      try {
+        const svg = frame.contentDocument && frame.contentDocument.querySelector("svg");
+        const vb = svg && svg.viewBox.baseVal;
+        if (vb && vb.width) frame.style.aspectRatio = vb.width + " / " + vb.height;
+      } catch (e) { /* another origin: keep the Simple shape */ }
+    }
+    frame.addEventListener("load", () => {
+      fit();
+      // The view switch redraws the picture: watch its viewBox and refit.
+      try { new MutationObserver(fit).observe(frame.contentDocument.querySelector("svg"), { attributes: true, attributeFilter: ["viewBox"] }); } catch (e) {}
+    });
+  </script>
 </body>
 </html>
