@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="css/atlas.css"></head><body>
   <!-- The top bar, the same on every page. -->
   <div class="site-bar" role="navigation" aria-label="Atlas pages"><a class="mark" href="index.html"><b>✦</b> Atlas</a><a href="index.html">Home</a><a href="motion.html" aria-current="page">In motion</a><a href="story.html">The Atlas way</a><a href="features.html">What it can do</a><a href="privacy.html">Privacy</a></div>
-<div id="bar"><button id="b-simple">Simple</button><button id="b-detailed">Detailed</button><button id="b-pause" aria-label="Pause or play">Pause</button></div>
+<div id="bar"><button id="b-simple">Simple</button><button id="b-detailed">Detailed</button><button id="b-speed" aria-label="Change the speed of the flow">1×</button><button id="b-pause" aria-label="Pause or play">Pause</button></div>
 <svg id="s" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-label="Atlas flow: notes travel from you, through Claude's intuition and deterministic routing, into your Obsidian vault"></svg>
 <script>
 // ---------- 1. Settings read from the address bar ----------
@@ -544,7 +544,8 @@ if (DETAIL && !still) txt(1894,1034,"in the spotlight: "+beat[2],11,"#94a3b8",{"
 
 // ---------- 17. The clock, the switch and the pause button ----------
 let detail = q.get("v") === "detailed";      // which view is showing
-let paused = false, clock = 7, last = null;   // clock = seconds of animation played so far
+let paused = false, clock = 7, last = null;
+const SPEEDS = [1, 2, 0.5]; let speed = 0;   // the speed button steps through these: normal, double, half   // clock = seconds of animation played so far
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;   // the visitor asked for no motion
 const fixedT = q.get("t");                    // a still was asked for in the address bar
 const STILL_T = 44.6;                         // a good-looking moment for the no-motion fallback
@@ -552,6 +553,7 @@ function buttons(){
   document.getElementById("b-simple").className = detail ? "" : "on";
   document.getElementById("b-detailed").className = detail ? "on" : "";
   document.getElementById("b-pause").textContent = paused ? "Play" : "Pause";
+  document.getElementById("b-speed").textContent = SPEEDS[speed] + "×";
 }
 function drawNow(){
   if (fixedT !== null) render(parseFloat(fixedT), detail, true);
@@ -562,13 +564,14 @@ function drawNow(){
 function frame(now){
   if (last === null) last = now;
   const dt = (now - last)/1000;
-  if (dt >= 1/30){ last = now; if (!paused){ clock += Math.min(dt, .1); drawNow(); } }
+  if (dt >= 1/30){ last = now; if (!paused){ clock += Math.min(dt, .1) * SPEEDS[speed]; drawNow(); } }
   requestAnimationFrame(frame);
 }
 document.getElementById("b-simple").onclick = () => { detail = false; buttons(); drawNow(); };
 document.getElementById("b-detailed").onclick = () => { detail = true; buttons(); drawNow(); };
 document.getElementById("b-pause").onclick = () => { paused = !paused; buttons(); };
-if (fixedT !== null || reduce) document.getElementById("b-pause").style.display = "none";
+document.getElementById("b-speed").onclick = () => { speed = (speed + 1) % SPEEDS.length; buttons(); };
+if (fixedT !== null || reduce) { document.getElementById("b-pause").style.display = "none"; document.getElementById("b-speed").style.display = "none"; }
 if (fixedT !== null) document.getElementById("bar").style.display = "none";   // screenshots: no toolbar
 buttons(); drawNow();
 if (fixedT === null && !reduce) requestAnimationFrame(frame);
