@@ -4,6 +4,7 @@ The public pages of Atlas, a personal notebook and assistant for one household.
 
 - `index.html`: the homepage. Google's sign-in setup asks for it, and it can grow into the Atlas app's front door later.
 - `privacy.html`: the privacy policy Google needs before the Atlas sign-in app can leave Testing.
+- `changelog.html`: every product release (Atlas 1, Atlas 1.1…), newest first. Releases come in sets of big changes and enhancements; engine version numbers move underneath and get no entry of their own.
 
 Served by GitHub Pages at https://dnarvadez-public.github.io/atlas-app/. Atlas's code lives in a private repo; nothing private belongs here.
 
