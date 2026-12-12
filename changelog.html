@@ -41,6 +41,17 @@
     ul { margin: 0; padding-left: 1.1rem; }
     li { margin: .35rem 0; font-size: .93rem; }
     li b { color: var(--fg); }
+    /* The release's one-line promise, under its title. */
+    .tag { font-family: var(--mono); font-size: 1.05rem; color: var(--fg); font-weight: 700; margin: .6rem 0 .2rem !important; }
+    /* Four numbers in a row (two on a phone): big figure, small label. */
+    .stats { list-style: none; padding: 0; margin: .9rem 0 .4rem; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); }
+    .stats li { margin: 0; border: 1px solid var(--line); border-radius: 8px; padding: .5rem .6rem; background: #0d1424;
+                font-family: var(--mono); font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .stats b { display: block; font-size: 1.5rem; color: var(--c); letter-spacing: 0; }
+    /* Headline features: one card-like row each, the title in the release colour. */
+    .themes { list-style: none; padding: 0; }
+    .themes li { border-left: 2px solid var(--c); padding: .2rem 0 .2rem .8rem; margin: .8rem 0; }
+    .themes li b { display: block; color: var(--c); margin-bottom: .15rem; }
     .rule { border-left: 3px solid var(--amber); background: rgba(251,191,36,.06); border-radius: 0 6px 6px 0;
             padding: .6rem .9rem; font-size: .9rem; margin-top: 1rem; }
     footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
@@ -48,55 +59,85 @@
 </head>
 <body>
   <!-- The top bar, the same on every page (css/atlas.css, batch 93). -->
-  <div class="site-bar" role="navigation" aria-label="Atlas pages"><a class="mark" href="index.html"><b>✦</b> Atlas</a><a href="index.html">Home</a><a href="landscape.html">Landscape</a><a href="story.html">The Atlas way</a><a href="features.html">What it can do</a><a href="changelog.html" aria-current="page">Changelog</a><a href="privacy.html">Privacy</a></div>
+  <div class="site-bar" role="navigation" aria-label="Atlas pages"><a class="mark" href="index.html"><b>✦</b> Atlas</a><a href="index.html">Home</a><a href="landscape.html">Landscape</a><a href="story.html">The Atlas way</a><a href="features.html">What it can do</a><a href="spaces.html">Spaces</a><a href="changelog.html" aria-current="page">Changelog</a><a href="privacy.html">Privacy</a></div>
 <main>
 
   <span class="kicker">Atlas · changelog</span>
-  <h1>What changed, release by release</h1>
-  <p class="lede">Newest first. Each release is a set of big changes and enhancements.</p>
+  <h1>Every release, a leap</h1>
+  <p class="lede">Atlas ships in sets: each release is a bundle of big changes you can feel, newest first.</p>
   <!-- The release rule, in plain words. -->
-  <p class="rule">Atlas releases come in sets: a new number (1.1, 1.2…) only when there is a meaningful bundle
-    of big changes and enhancements, never for a small fix. Small fixes reach you in between, under the same release.</p>
+  <p class="rule">A new number (1.1, 1.2…) arrives only with a meaningful bundle of big changes and enhancements, never for a
+    small fix. Small fixes reach you in between, under the same release.</p>
 
-  <!-- Atlas 1.1: everything after Atlas 1, up to the issue sweep. -->
+  <!-- Atlas 1.1: everything after Atlas 1, up to engine 1.8.0. Framed as a launch: themes and benefits, no issue-level items. -->
   <section class="release" style="--c:var(--green)">
     <h2>Atlas 1.1 <small>12 Dec 2026 · engine 1.4.0 to 1.8.0</small></h2>
-    <p>Atlas for a household: spaces with walls, food and money, a partner who logs too, and your everyday Claude project as a switchboard.</p>
-
-    <h3>Big changes</h3>
-    <ul>
-      <li><b>Spaces and walls.</b> Every notes repository is a space with one level: Main, Shared (a household), Personal (only you) or Private (never leaves your laptop). A topic takes its space's level, and one command makes a new shared space.</li>
-      <li><b>Coaches read only their shelf.</b> Each coach has a list of what it may read, and code checks every file it opens and every search it runs, before it runs.</li>
-      <li><b>Food and money.</b> Log a meal in plain words and get nutrition as a range from one fixed food composition table. Track your own spending and budget, and a household's shared expenses, splits and balance, all counted by code. Two new coaches: a nutritionist and a money manager.</li>
-      <li><b>A partner logs too.</b> A second person joins a shared space from their own phone and Claude account, with plain refusals for anything that isn't theirs.</li>
-      <li><b>Atlas in your Claude project.</b> The project chat becomes a one-line switchboard: say "I wanna brew" and you land in that coach's thread for the day.</li>
-      <li><b>Coaches with a school of thought.</b> Every coach carries who they are and which tradition they draw on, in every answer.</li>
+    <p class="tag">Atlas for two. Private by design.</p>
+    <p>Share a home, a budget and a life with the people you choose, while what's yours stays yours. Atlas 1.1 turns one
+      person's notebook into a household's, with privacy walls written in code, two new life areas and two new experts.</p>
+    <!-- Four numbers that sum up the release; each one is counted from the engine. -->
+    <ul class="stats">
+      <li><b>4</b>privacy levels</li>
+      <li><b>14</b>expert coaches</li>
+      <li><b>2</b>new life areas</li>
+      <li><b>~1,500</b>tests per release</li>
     </ul>
 
-    <h3>Enhancements</h3>
+    <h3>Headline features</h3>
+    <ul class="themes">
+      <li><b>🛡 Spaces: share exactly what you mean to.</b> Every notebook is now a space with its own people and one privacy
+        level: Main, Shared, Personal, or Private folders that never leave your laptop. Topics follow their space, and a new
+        circle (a trip crew, a family) is one command away. <a href="spaces.html">See how spaces work →</a></li>
+      <li><b>🔐 Privacy enforced by code, not promises.</b> Four walls check every save, every file a coach opens and every
+        chat that starts. A note built from private notes can never land somewhere more public. Every escape we tried is now a test that must fail, on every build.</li>
+      <li><b>🍽️💰 Food and money, counted for you.</b> Log a meal in a line or a photo and get nutrition as an honest range from
+        one fixed food composition table. Track your spending and budget, and a household's shared bills, splits and who owes
+        whom, all computed by code, never guessed.</li>
+      <li><b>🧑‍🔬 Two new experts.</b> A nutritionist and a money manager, each allowed one personal topic (your food, your money) and
+        nothing else that's yours alone, joining a team of fourteen coaches, each with a school of thought it stands on.</li>
+      <li><b>👥 Built for two.</b> A partner logs from their own phone and Claude account, every note is signed by who wrote
+        it, and anything that isn't theirs gets a plain, polite no.</li>
+      <li><b>🔀 Your Claude project as a switchboard.</b> Say "I wanna brew" and you land with the right coach, in a thread
+        for the day.</li>
+    </ul>
+
+    <h3>Polished everywhere</h3>
     <ul>
-      <li><b>Named recipes.</b> A brew links its recipe by name (for example <code>V60 D15 W225 G30</code>), so changing your everyday recipe never rewrites old brews.</li>
-      <li><b>Every score in one row.</b> After a tasting, every score field shows in one wide table, a dash for each blank, so you send the missing ones in one message.</li>
-      <li><b>Active drills.</b> In martial arts training, the drills you work on now are called Active, and you choose how many may be active at once.</li>
-      <li><b>Atlas words.</b> Coaches use Atlas's own terms and say so when a word is just theirs.</li>
-      <li><b>A label on every reply.</b> Each reply opens with who answered, the topic and its space, and every topic has its own colour.</li>
-      <li><b>A one-time welcome</b> the first time you open Atlas, and <code>..help project</code> for setting up a project.</li>
-      <li><b>Faster and steadier.</b> Long playlists are matched against your notes in one read, and filing an idea works from any folder.</li>
-      <li><b>Docs in pictures.</b> How Atlas works, in eight chapters with diagrams, plus a Learn chapter for every tool underneath.</li>
+      <li>Every reply opens with who answered, the topic and its space, and every topic wears its own colour.</li>
+      <li>A warm one-time welcome, and guided setup for your Claude project.</li>
+      <li>Faster with big libraries: long playlists match against your notes in one pass.</li>
+      <li>Coaches speak Atlas's own language, so advice and notes use the same words.</li>
+      <li>How Atlas works, retold in eight illustrated chapters, plus a starter lesson for every tool underneath.</li>
     </ul>
   </section>
 
   <!-- Atlas 1: the first edition for other people. -->
   <section class="release" style="--c:var(--cyan)">
     <h2>Atlas 1 <small>12 Dec 2026 · engine 1.3.0</small></h2>
-    <p>The first edition for other people: one plugin, your own notes repository, and the five pillars.</p>
-    <h3>What it brought</h3>
-    <ul>
-      <li><b>Seven everyday verbs:</b> <code>..log</code>, <code>..ask</code>, <code>..add</code>, <code>..fix</code> and <code>..undo</code>, <code>..advise</code>, <code>..review</code>, <code>..help</code>.</li>
-      <li><b>Topic kits</b> you pick with <code>..features</code>: coffee, music, watch, travel, training, studies, trading practice and home.</li>
-      <li><b>Your team:</b> a life coach at the front door, an architect who files your ideas, a data scientist for your insights, and a coach for each topic.</li>
-      <li><b>Your vault:</b> plain Markdown in a repository you own, with backups and a restore drill.</li>
-      <li><b>Tested before every release:</b> a quick test tier, an end-to-end tier with a made-up owner, and a frozen exam for the coaches.</li>
+    <p class="tag">Your whole life, one chat.</p>
+    <p>The first Atlas for other people. Say what happened in plain words, and Atlas files it, links it, coaches you on it
+      and counts it, in a vault you own. One install, every feature inside.</p>
+    <ul class="stats">
+      <li><b>7</b>everyday verbs</li>
+      <li><b>8</b>topic kits</li>
+      <li><b>12</b>expert coaches</li>
+      <li><b>3</b>test tiers</li>
+    </ul>
+
+    <h3>Headline features</h3>
+    <ul class="themes">
+      <li><b>💬 Say it once.</b> Seven everyday verbs cover it all: <code>..log</code>, <code>..ask</code>, <code>..add</code>,
+        <code>..fix</code>, <code>..undo</code>, <code>..advise</code>, <code>..review</code>, <code>..help</code>. Claude understands you; the
+        code files it the same way, every time. You never pick a folder.</li>
+      <li><b>🧠 A team of experts on call.</b> A life coach at the front door, an architect who files your ideas and bugs,
+        a data scientist for your insights, and a dedicated coach for most interests, all reading your own notes before
+        they advise.</li>
+      <li><b>🧩 Switch on what you love.</b> Coffee, music, watching, travel, training, studies, trading practice and home:
+        turn each kit on in the chat and it arrives with its pages and views, most with a coach of their own.</li>
+      <li><b>📂 Your data, your vault.</b> Plain Markdown in a repository you own, readable in Obsidian, backed up with
+        checkpoints and a restore drill that's proven to bring everything back.</li>
+      <li><b>✅ Tested like a product.</b> A quick tier on every change, an end-to-end tier with a made-up owner, and a
+        frozen exam the coaches must pass before any release.</li>
     </ul>
   </section>
 

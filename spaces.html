@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<!-- spaces.html: how Atlas keeps your data in spaces, with walls enforced by code (engine 1.6.0 and later).
+     What: the four privacy levels, how every notes repository is a space, the one rule for moving a note
+     between spaces, the four walls (the guard, the coach guard, the note wall, the open-network wall), what
+     each coach may read, and the escapes we tried. Every diagram is inline SVG, drawn for a phone first.
+     Why: privacy is Atlas's biggest promise to the people who share it, and the home page only had one line on it.
+     Kept public-safe on purpose: every example uses "Sam", the made-up owner from the engine's tests;
+     no real people, repo names, keys or notes. -->
+<html lang="en">
+<head>
+  <!-- Basic page settings: text encoding, phone-width layout, the tab title and a search summary. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas · Your data, in spaces</title>
+  <meta name="description" content="How Atlas keeps your notes in spaces: four privacy levels, one rule for moving notes, and walls enforced by code.">
+  <!-- The shared brand (colours, type, top bar, footer); the style block below adds what only this page needs. -->
+  <link rel="stylesheet" href="css/atlas.css">
+  <!-- One style block, no outside fonts or scripts: the page loads fast and tracks nobody. -->
+  <style>
+    :root { --raise: #111827; --fg: #e5e7eb; --red: #f87171; --cyan: #22d3ee; }
+    main { max-width: 52rem; margin: 0 auto; padding: 2.2rem 1.1rem 1rem; }
+    h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); margin: .2rem 0 .6rem; }
+    h1 b { color: var(--teal); }
+    h2 { font-size: 1.2rem; margin: 3rem 0 .4rem; color: var(--c, var(--teal)); }
+    p { margin: .55rem 0; }
+    code { font-family: var(--mono); font-size: .86em; color: var(--green); background: rgba(52,211,153,.08);
+           border: 1px solid rgba(52,211,153,.25); border-radius: 4px; padding: 0 .3em; }
+    .kicker { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+    .lede { color: #cbd5e1; font-size: 1.05rem; }
+    .muted { color: var(--muted); font-size: .9rem; }
+    /* The three promises under the title: one row on a desktop, a column on a phone. */
+    .promises { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: .6rem;
+                grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
+    .promises li { border: 1.2px dashed var(--c); border-radius: 10px; padding: .75rem .9rem; background: var(--raise); font-size: .92rem; }
+    .promises b { display: block; font-family: var(--mono); color: var(--c); font-size: .85rem; margin-bottom: .15rem; }
+    /* A diagram: framed like every Atlas picture; it fills the width and keeps its shape. */
+    figure { margin: 1rem 0; border: 1px dashed var(--line); border-radius: 14px; background: #0a0f1c; padding: .8rem; }
+    figure svg { display: block; width: 100%; height: auto; max-width: 560px; margin: 0 auto; }
+    figcaption { color: var(--muted); font-size: .85rem; margin-top: .5rem; text-align: center; }
+    /* Tables scroll sideways on a narrow phone instead of squeezing. */
+    .scroll { overflow-x: auto; margin: 1rem 0; }
+    table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+    @media (max-width: 560px) { table { font-size: .78rem; } th, td { padding: .45rem .3rem; } th { font-size: .62rem; letter-spacing: .03em; } }
+    th, td { border-bottom: 1px dashed var(--line); padding: .5rem .45rem; text-align: left; vertical-align: top; }
+    th { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+    td.y { color: var(--green); } td.n { color: var(--red); } td.part { color: var(--amber); }
+    /* The guard's own words, as the coach sees them. */
+    .said { font-family: var(--mono); font-size: .8rem; color: #fca5a5; }
+    /* Two columns: what Claude decides, what the code enforces. */
+    .split { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); margin-top: 1rem; }
+    .split div { border: 1.2px dashed var(--c); border-radius: 10px; padding: .8rem 1rem; background: var(--raise); }
+    .split h3 { margin: 0 0 .3rem; font-size: .95rem; color: var(--c); }
+    .split ul { margin: 0; padding-left: 1.1rem; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <!-- The top bar, the same on every page. -->
+  <div class="site-bar" role="navigation" aria-label="Atlas pages"><a class="mark" href="index.html"><b>✦</b> Atlas</a><a href="index.html">Home</a><a href="landscape.html">Landscape</a><a href="story.html">The Atlas way</a><a href="features.html">What it can do</a><a href="spaces.html" aria-current="page">Spaces</a><a href="changelog.html">Changelog</a><a href="privacy.html">Privacy</a></div>
+<main>
+
+  <!-- 1. The promise. -->
+  <span class="kicker">Atlas · privacy by design</span>
+  <h1><b>🛡</b> Your data, in spaces</h1>
+  <p class="lede">Share a life without sharing everything. Every Atlas notebook is a <b>space</b> with one privacy level and its own people.
+    Topics take their space's level, and the walls between spaces are enforced by code on every save and every read, not by promises.</p>
+  <ul class="promises">
+    <li style="--c:var(--green)"><b>You choose the circle</b>Main, shared with a partner, personal to you, or never off your laptop.</li>
+    <li style="--c:var(--sky)"><b>Code holds the line</b>A guard checks every save. Hooks check every file a coach opens, before it opens.</li>
+    <li style="--c:var(--violet)"><b>Nothing leaks outward</b>A note built from a private note can only land somewhere at least as private.</li>
+  </ul>
+
+  <!-- 2. The four levels, drawn as circles inside circles: each inner one is read by fewer people. -->
+  <h2 style="--c:var(--green)">Four levels, one picture</h2>
+  <p>Think of Atlas as rooms inside rooms. The further in, the fewer people can read it. Each level is a fixed set of rules,
+    so a new space never needs new privacy code.</p>
+  <figure>
+    <svg viewBox="0 0 360 400" role="img" aria-label="Four nested levels: Main Atlas, Shared Atlas, Personal Atlas, Private folders" font-family="ui-monospace, Menlo, Consolas, monospace">
+      <!-- Main Atlas: the outer room. -->
+      <rect x="8" y="8" width="344" height="360" rx="22" fill="#0b1f17" stroke="#34d399" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <text x="180" y="32" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">🏠 MAIN ATLAS</text>
+      <text x="180" y="49" text-anchor="middle" fill="#94a3b8" font-size="10.5">you + the people you invite to read</text>
+      <!-- Shared Atlas. -->
+      <rect x="36" y="62" width="288" height="298" rx="18" fill="#0b1726" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <text x="180" y="86" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">👥 SHARED ATLAS</text>
+      <text x="180" y="103" text-anchor="middle" fill="#94a3b8" font-size="10.5">a circle that writes together</text>
+      <!-- Personal Atlas. -->
+      <rect x="64" y="116" width="232" height="236" rx="16" fill="#150f26" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <text x="180" y="140" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="700">🔒 PERSONAL ATLAS</text>
+      <text x="180" y="157" text-anchor="middle" fill="#94a3b8" font-size="10.5">only you</text>
+      <!-- Private folders: the core, solid, because it never leaves the laptop. -->
+      <rect x="94" y="172" width="172" height="172" rx="14" fill="#221a08" stroke="#f59e0b" stroke-width="1.8"/>
+      <text x="180" y="204" text-anchor="middle" fill="#f59e0b" font-size="14" font-weight="700">💻 PRIVATE</text>
+      <text x="180" y="222" text-anchor="middle" fill="#f59e0b" font-size="14" font-weight="700">FOLDERS</text>
+      <text x="180" y="248" text-anchor="middle" fill="#cbd5e1" font-size="10.5">never committed</text>
+      <text x="180" y="264" text-anchor="middle" fill="#cbd5e1" font-size="10.5">never synced</text>
+      <text x="180" y="280" text-anchor="middle" fill="#cbd5e1" font-size="10.5">never leaves</text>
+      <text x="180" y="296" text-anchor="middle" fill="#cbd5e1" font-size="10.5">your laptop</text>
+      <text x="180" y="326" text-anchor="middle" fill="#94a3b8" font-size="10">nobody reads it but you</text>
+      <!-- The direction of the picture, in one line under it. -->
+      <text x="180" y="392" text-anchor="middle" fill="#94a3b8" font-size="11">more readers  ◀────────▶  fewer readers</text>
+    </svg>
+    <figcaption>Each room is read by fewer people than the one around it.</figcaption>
+  </figure>
+  <div class="scroll"><table>
+    <tr><th>Level</th><th>Who reads it</th><th>Coaches</th><th>Web chats</th></tr>
+    <tr><td>🏠 Main Atlas</td><td>you, plus anyone you invite to read</td><td class="y">read it</td><td class="y">allowed</td></tr>
+    <tr><td>👥 Shared Atlas</td><td>everyone on its list, writing together (a household)</td><td class="y">read it</td><td class="n">switched off</td></tr>
+    <tr><td>🔒 Personal Atlas</td><td>only you</td><td class="part">one named topic, for the one coach who needs it</td><td class="n">switched off</td></tr>
+    <tr><td>💻 Private folders</td><td>nobody: laptop folders, never a repository</td><td class="n">never</td><td class="n">never</td></tr>
+  </table></div>
+
+  <!-- 3. Every repository is a space: the map. -->
+  <h2 style="--c:var(--sky)">Every notebook is a space</h2>
+  <p>A space is one repository you own: one level, its own list of people, and any number of topics. A topic has no privacy
+    setting of its own. It takes its space's level, so one place decides and nothing can quietly be wider than its home.
+    To share something with someone new, you make a space for that circle.</p>
+  <figure>
+    <svg viewBox="0 0 360 560" role="img" aria-label="Sam's spaces: Main, Shared, Personal, Private folders, and any new circle" font-family="ui-monospace, Menlo, Consolas, monospace">
+      <!-- You, and the spine every space hangs from. -->
+      <rect x="8" y="8" width="132" height="34" rx="17" fill="#0b1220" stroke="#e5e7eb" stroke-width="1.4"/>
+      <text x="74" y="30" text-anchor="middle" fill="#e5e7eb" font-size="12.5" font-weight="700">✦ You (Sam)</text>
+      <line x1="30" y1="42" x2="30" y2="511" stroke="#475569" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <!-- Main Atlas. -->
+      <line x1="30" y1="106" x2="52" y2="106" stroke="#34d399" stroke-width="1.4"/>
+      <rect x="52" y="60" width="300" height="92" rx="10" fill="#0b1f17" stroke="#34d399" stroke-width="1.4" stroke-dasharray="6 4"/>
+      <text x="64" y="82" fill="#34d399" font-size="13" font-weight="700">🏠 Main Atlas</text>
+      <text x="64" y="101" fill="#94a3b8" font-size="10.5">level main · you + people you invite</text>
+      <text x="64" y="119" fill="#e5e7eb" font-size="10.5">Coffee · Music · Travel · Training</text>
+      <text x="64" y="137" fill="#64748b" font-size="10">atlas-sam · holds atlas.yml, your home base</text>
+      <!-- Shared Atlas. -->
+      <line x1="30" y1="210" x2="52" y2="210" stroke="#38bdf8" stroke-width="1.4"/>
+      <rect x="52" y="164" width="300" height="92" rx="10" fill="#0b1726" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="6 4"/>
+      <text x="64" y="186" fill="#38bdf8" font-size="13" font-weight="700">👥 Shared Atlas</text>
+      <text x="64" y="205" fill="#94a3b8" font-size="10.5">level shared · you + your partner</text>
+      <text x="64" y="223" fill="#e5e7eb" font-size="10.5">Home · Our Money</text>
+      <text x="64" y="241" fill="#64748b" font-size="10">atlas-household · both of you write</text>
+      <!-- Personal Atlas. -->
+      <line x1="30" y1="314" x2="52" y2="314" stroke="#a78bfa" stroke-width="1.4"/>
+      <rect x="52" y="268" width="300" height="92" rx="10" fill="#150f26" stroke="#a78bfa" stroke-width="1.4" stroke-dasharray="6 4"/>
+      <text x="64" y="290" fill="#a78bfa" font-size="13" font-weight="700">🔒 Personal Atlas</text>
+      <text x="64" y="309" fill="#94a3b8" font-size="10.5">level personal · only you</text>
+      <text x="64" y="327" fill="#e5e7eb" font-size="10.5">People · Food · My Money</text>
+      <text x="64" y="345" fill="#64748b" font-size="10">atlas-sam-personal · never shared</text>
+      <!-- Private folders: solid border, no repository. -->
+      <line x1="30" y1="418" x2="52" y2="418" stroke="#f59e0b" stroke-width="1.4"/>
+      <rect x="52" y="372" width="300" height="92" rx="10" fill="#221a08" stroke="#f59e0b" stroke-width="1.6"/>
+      <text x="64" y="394" fill="#f59e0b" font-size="13" font-weight="700">💻 Private folders</text>
+      <text x="64" y="413" fill="#94a3b8" font-size="10.5">no repository · this laptop only</text>
+      <text x="64" y="431" fill="#e5e7eb" font-size="10.5">bank statements, anything marked Private</text>
+      <text x="64" y="449" fill="#64748b" font-size="10">ignored by git, refused by the guard</text>
+      <!-- Any new circle: dashed and muted, because you make it when you need it. -->
+      <line x1="30" y1="511" x2="52" y2="511" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <rect x="52" y="476" width="300" height="72" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 4"/>
+      <text x="64" y="497" fill="#e5e7eb" font-size="13" font-weight="700">➕ Any new circle</text>
+      <text x="64" y="516" fill="#34d399" font-size="10.5">atlas space new trip-crew</text>
+      <text x="64" y="534" fill="#94a3b8" font-size="10.5">you + 3 friends · one trip's topics</text>
+    </svg>
+    <figcaption>Sam, the made-up owner from Atlas's tests, with three spaces, Private folders, and room for more.</figcaption>
+  </figure>
+  <p class="muted">Each space has a small root file, <code>space.yml</code>, with its name, level and people. Your main space lists
+    every space you have. The engine itself holds no notes at all.</p>
+
+  <!-- 4. The one rule for moving notes between spaces. -->
+  <h2 style="--c:var(--violet)">One rule: notes never leak outward</h2>
+  <p>When Atlas builds a note from other notes (a gift idea from a birthday, a budget from statements), it checks where the
+    new note may go. A note built from space A may be saved in space B only if <b>everyone who can read B can already read A</b>.
+    Inward is always fine. Outward is refused.</p>
+  <figure>
+    <svg viewBox="0 0 360 300" role="img" aria-label="Notes may move inward to fewer readers, never outward to more" font-family="ui-monospace, Menlo, Consolas, monospace">
+      <defs>
+        <marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker>
+        <marker id="no" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f87171"/></marker>
+      </defs>
+      <!-- The ladder, widest audience at the top. -->
+      <rect x="12" y="14" width="190" height="46" rx="10" fill="#0b1f17" stroke="#34d399" stroke-dasharray="6 4"/>
+      <text x="107" y="42" text-anchor="middle" fill="#34d399" font-size="12.5" font-weight="700">🏠 Main Atlas</text>
+      <rect x="12" y="84" width="190" height="46" rx="10" fill="#0b1726" stroke="#38bdf8" stroke-dasharray="6 4"/>
+      <text x="107" y="112" text-anchor="middle" fill="#38bdf8" font-size="12.5" font-weight="700">👥 Shared Atlas</text>
+      <rect x="12" y="154" width="190" height="46" rx="10" fill="#150f26" stroke="#a78bfa" stroke-dasharray="6 4"/>
+      <text x="107" y="182" text-anchor="middle" fill="#a78bfa" font-size="12.5" font-weight="700">🔒 Personal Atlas</text>
+      <rect x="12" y="224" width="190" height="46" rx="10" fill="#221a08" stroke="#f59e0b"/>
+      <text x="107" y="252" text-anchor="middle" fill="#f59e0b" font-size="12.5" font-weight="700">💻 Private folders</text>
+      <!-- Inward: allowed. -->
+      <line x1="232" y1="30" x2="232" y2="184" stroke="#34d399" stroke-width="2.2" marker-end="url(#ok)"/>
+      <text x="244" y="92" fill="#34d399" font-size="12" font-weight="700">✓ inward</text>
+      <text x="244" y="108" fill="#94a3b8" font-size="10">allowed</text>
+      <!-- Outward: refused. -->
+      <line x1="320" y1="184" x2="320" y2="30" stroke="#f87171" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#no)"/>
+      <text x="314" y="140" text-anchor="end" fill="#f87171" font-size="12" font-weight="700">✗ outward</text>
+      <text x="314" y="156" text-anchor="end" fill="#94a3b8" font-size="10">refused</text>
+      <!-- Private is a dead end for saves. -->
+      <text x="216" y="245" fill="#94a3b8" font-size="10">Private: nothing is ever</text>
+      <text x="216" y="260" fill="#94a3b8" font-size="10">saved from it to a space</text>
+    </svg>
+    <figcaption>The guard checks this on every save. It also covers circles your partner isn't in.</figcaption>
+  </figure>
+
+  <!-- 5. The four walls. -->
+  <h2 style="--c:var(--amber)">Four walls, enforced by code</h2>
+  <p>Claude is great at understanding what you mean. It should not be the thing that decides who sees what. So every path a
+    note can travel passes a checkpoint written in plain Python and run as a hook, before the action happens.</p>
+  <figure>
+    <svg viewBox="0 0 360 600" role="img" aria-label="Four checkpoints: the privacy guard, the coach guard, the note wall, and the open-network wall" font-family="ui-monospace, Menlo, Consolas, monospace">
+      <defs>
+        <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+      </defs>
+      <!-- Lane 1: every save. -->
+      <text x="10" y="20" fill="#34d399" font-size="11" font-weight="700" letter-spacing="1">1 · EVERY SAVE</text>
+      <rect x="8" y="30" width="112" height="78" rx="9" fill="#0b1220" stroke="#64748b" stroke-dasharray="4 3"/>
+      <text x="64" y="54" text-anchor="middle" fill="#e5e7eb" font-size="9.8">save · fix · undo</text>
+      <text x="64" y="70" text-anchor="middle" fill="#e5e7eb" font-size="9.8">laptop sync</text>
+      <text x="64" y="86" text-anchor="middle" fill="#e5e7eb" font-size="9.8">a commit by hand</text>
+      <line x1="120" y1="69" x2="140" y2="69" stroke="#94a3b8" marker-end="url(#a)"/>
+      <polygon points="152,46 228,46 240,69 228,92 152,92 140,69" fill="#1a1406" stroke="#f59e0b" stroke-width="1.6"/>
+      <text x="190" y="65" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700">privacy</text>
+      <text x="190" y="80" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700">guard</text>
+      <line x1="240" y1="62" x2="250" y2="48" stroke="#34d399" marker-end="url(#a)"/>
+      <line x1="240" y1="76" x2="250" y2="90" stroke="#f87171" marker-end="url(#a)"/>
+      <rect x="252" y="30" width="102" height="34" rx="8" fill="#0b1f17" stroke="#34d399"/>
+      <text x="303" y="51" text-anchor="middle" fill="#34d399" font-size="10">✓ commit, push</text>
+      <rect x="252" y="74" width="102" height="34" rx="8" fill="#1f0d10" stroke="#f87171"/>
+      <text x="303" y="95" text-anchor="middle" fill="#f87171" font-size="10">✗ not saved</text>
+      <text x="10" y="128" fill="#94a3b8" font-size="10">Private paths, other spaces' names and links, secrets.</text>
+      <text x="10" y="142" fill="#94a3b8" font-size="10">Then GitHub checks again: secret scan + people check.</text>
+      <!-- Lane 2: every coach. -->
+      <text x="10" y="176" fill="#38bdf8" font-size="11" font-weight="700" letter-spacing="1">2 · EVERY COACH</text>
+      <rect x="8" y="186" width="112" height="78" rx="9" fill="#0b1220" stroke="#64748b" stroke-dasharray="4 3"/>
+      <text x="64" y="210" text-anchor="middle" fill="#e5e7eb" font-size="9.8">a coach opens</text>
+      <text x="64" y="226" text-anchor="middle" fill="#e5e7eb" font-size="9.8">a file, searches,</text>
+      <text x="64" y="242" text-anchor="middle" fill="#e5e7eb" font-size="9.8">or runs a command</text>
+      <line x1="120" y1="225" x2="140" y2="225" stroke="#94a3b8" marker-end="url(#a)"/>
+      <polygon points="152,202 228,202 240,225 228,248 152,248 140,225" fill="#1a1406" stroke="#f59e0b" stroke-width="1.6"/>
+      <text x="190" y="221" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700">coach</text>
+      <text x="190" y="236" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700">guard</text>
+      <line x1="240" y1="218" x2="250" y2="204" stroke="#34d399" marker-end="url(#a)"/>
+      <line x1="240" y1="232" x2="250" y2="246" stroke="#f87171" marker-end="url(#a)"/>
+      <rect x="252" y="186" width="102" height="34" rx="8" fill="#0b1f17" stroke="#34d399"/>
+      <text x="303" y="207" text-anchor="middle" fill="#34d399" font-size="10">✓ on its shelf</text>
+      <rect x="252" y="230" width="102" height="34" rx="8" fill="#1f0d10" stroke="#f87171"/>
+      <text x="303" y="251" text-anchor="middle" fill="#f87171" font-size="10">✗ anywhere else</text>
+      <text x="10" y="284" fill="#94a3b8" font-size="10">Every path made real first (.., *, links, ~), then</text>
+      <text x="10" y="298" fill="#94a3b8" font-size="10">checked against the coach's own reading list.</text>
+      <!-- Lane 3: your own chat. -->
+      <text x="10" y="332" fill="#a78bfa" font-size="11" font-weight="700" letter-spacing="1">3 · YOUR OWN CHAT</text>
+      <rect x="8" y="342" width="112" height="78" rx="9" fill="#0b1220" stroke="#64748b" stroke-dasharray="4 3"/>
+      <text x="64" y="366" text-anchor="middle" fill="#e5e7eb" font-size="9.8">edit a note</text>
+      <text x="64" y="382" text-anchor="middle" fill="#e5e7eb" font-size="9.8">by hand, or read</text>
+      <text x="64" y="398" text-anchor="middle" fill="#e5e7eb" font-size="9.8">another space</text>
+      <line x1="120" y1="381" x2="140" y2="381" stroke="#94a3b8" marker-end="url(#a)"/>
+      <polygon points="152,358 228,358 240,381 228,404 152,404 140,381" fill="#1a1406" stroke="#f59e0b" stroke-width="1.6"/>
+      <text x="190" y="377" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700">note</text>
+      <text x="190" y="392" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700">wall</text>
+      <line x1="240" y1="374" x2="250" y2="360" stroke="#34d399" marker-end="url(#a)"/>
+      <line x1="240" y1="388" x2="250" y2="402" stroke="#f87171" marker-end="url(#a)"/>
+      <rect x="252" y="342" width="102" height="34" rx="8" fill="#0b1f17" stroke="#34d399"/>
+      <text x="303" y="363" text-anchor="middle" fill="#34d399" font-size="10">✓ via commands</text>
+      <rect x="252" y="386" width="102" height="34" rx="8" fill="#1f0d10" stroke="#f87171"/>
+      <text x="303" y="407" text-anchor="middle" fill="#f87171" font-size="10">✗ by hand</text>
+      <text x="10" y="440" fill="#94a3b8" font-size="10">Notes change only through save, fix and undo, and</text>
+      <text x="10" y="454" fill="#94a3b8" font-size="10">other spaces are read only via checked commands.</text>
+      <!-- Lane 4: every new chat. -->
+      <text x="10" y="488" fill="#f59e0b" font-size="11" font-weight="700" letter-spacing="1">4 · EVERY NEW CHAT</text>
+      <rect x="8" y="498" width="112" height="78" rx="9" fill="#0b1220" stroke="#64748b" stroke-dasharray="4 3"/>
+      <text x="64" y="522" text-anchor="middle" fill="#e5e7eb" font-size="9.8">a cloud chat</text>
+      <text x="64" y="538" text-anchor="middle" fill="#e5e7eb" font-size="9.8">starts; is its</text>
+      <text x="64" y="554" text-anchor="middle" fill="#e5e7eb" font-size="9.8">network open?</text>
+      <line x1="120" y1="537" x2="140" y2="537" stroke="#94a3b8" marker-end="url(#a)"/>
+      <polygon points="152,514 228,514 240,537 228,560 152,560 140,537" fill="#1a1406" stroke="#f59e0b" stroke-width="1.6"/>
+      <text x="190" y="533" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700">network</text>
+      <text x="190" y="548" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700">wall</text>
+      <line x1="240" y1="530" x2="250" y2="516" stroke="#34d399" marker-end="url(#a)"/>
+      <line x1="240" y1="544" x2="250" y2="558" stroke="#f87171" marker-end="url(#a)"/>
+      <rect x="252" y="498" width="102" height="34" rx="8" fill="#0b1f17" stroke="#34d399"/>
+      <text x="303" y="519" text-anchor="middle" fill="#34d399" font-size="10">✓ closed: kept</text>
+      <rect x="252" y="542" width="102" height="34" rx="8" fill="#1f0d10" stroke="#f87171"/>
+      <text x="303" y="563" text-anchor="middle" fill="#f87171" font-size="10">✗ open: removed</text>
+      <text x="10" y="596" fill="#94a3b8" font-size="10">Open network: Personal and Shared copies removed.</text>
+    </svg>
+    <figcaption>Four checkpoints. A refusal stops the action before anything is read or written.</figcaption>
+  </figure>
+  <p class="muted">Why an open network matters: a chat that can read private data, read outside content and reach the web is the
+    "lethal trifecta" of AI security. Atlas never lets all three meet in one chat with your personal notes.</p>
+
+  <!-- 6. What each coach may read. -->
+  <h2 style="--c:var(--pink)">Every coach reads only its own shelf</h2>
+  <p>Atlas's coaches run as separate helpers with read-only tools. Each one carries a reading list, and the coach guard turns
+    that list into the only folders it can open. A personal topic is named one by one, never all of Personal.</p>
+  <div class="scroll"><table>
+    <tr><th>Who</th><th>🏠 Main</th><th>👥 Shared</th><th>🔒 Personal</th><th>💻 Private</th></tr>
+    <tr><td>Every topic coach and the core team</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td></tr>
+    <tr><td>🍽️ Nutrition coach</td><td class="y">✓</td><td class="y">✓</td><td class="part">Food only</td><td class="n">✗</td></tr>
+    <tr><td>💰 Money coach</td><td class="y">✓</td><td class="part">Our Money only</td><td class="part">My Money only</td><td class="n">✗</td></tr>
+    <tr><td>✦ Atlas, in your own chat</td><td class="y">✓</td><td class="y">✓</td><td class="part">via checked commands</td><td class="n">✗</td></tr>
+  </table></div>
+  <p class="muted">Coaches also can't save, edit, push or reach the web. A coach ends with a question, and ✦ Atlas acts on your yes.</p>
+
+  <!-- 7. The escapes we tried. -->
+  <h2 style="--c:var(--red)">We tried to break it</h2>
+  <p>Before the walls went in, we tried a dozen ways to sneak a coach past a text-only check, and some got through. So the
+    walls were rebuilt on real folder paths, and every one of those tricks is now a test that must fail, on every build.
+    Here is what a coach is told:</p>
+  <div class="scroll"><table>
+    <tr><th>The coach tries</th><th>The guard answers</th></tr>
+    <tr><td>Search from one folder up (<code>..</code>)</td><td class="said">Refused: /home/sam is outside the folders this persona reads.</td></tr>
+    <tr><td>A pattern that climbs out (<code>../**/*.md</code>)</td><td class="said">Refused: a Glob pattern may not climb out with ..</td></tr>
+    <tr><td>Open a Personal food note</td><td class="said">Refused: …/Personal/Topics/Food/x.md is in a space this persona doesn't read.</td></tr>
+    <tr><td>Open a bank statement</td><td class="said">Refused: …/Private/Money/stmt.csv is in a Private folder; it never leaves the laptop.</td></tr>
+    <tr><td>A shell trick (<code>cat … | …</code>)</td><td class="said">Refused: a persona may run only one read-only atlas command, with no pipes, chains or redirects.</td></tr>
+    <tr><td>Save a note itself</td><td class="said">Refused: a persona ends with the question and ✦ Atlas runs it after the owner's yes.</td></tr>
+  </table></div>
+  <p class="muted">Every refusal above is replayed by the test suite for a coach, your own chat and a partner's chat, alongside
+    about 1,500 other tests that run before every release.</p>
+
+  <!-- 8. Words vs code. -->
+  <h2 style="--c:var(--teal)">Claude decides what. Code decides where.</h2>
+  <div class="split">
+    <div style="--c:#d97757"><h3>Claude's judgement</h3><ul>
+      <li>which topic your words belong to</li>
+      <li>what the note says</li>
+      <li>how a coach phrases its advice</li>
+    </ul></div>
+    <div style="--c:var(--cyan)"><h3>Code, every time</h3><ul>
+      <li>which space a note is saved in</li>
+      <li>what may be read, by whom</li>
+      <li>what may never leave the laptop</li>
+      <li>who wrote each note, signed on the note</li>
+    </ul></div>
+  </div>
+
+</main>
+<!-- The footer, the same sentences as the home page. -->
+<footer class="site-foot">
+  <p>Atlas is a personal notebook and assistant for one household. It is not a public service and has no sign-up.</p>
+  <p>Atlas uses Google sign-in for one thing only: to keep a few private YouTube playlists of learning videos on the signed-in person's own YouTube account.</p>
+  <p><a href="index.html">Home</a> · <a href="privacy.html">Privacy policy</a></p>
+</footer>
+</body>
+</html>
