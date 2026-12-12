@@ -74,18 +74,22 @@ const LAYERS = [
 // 2c. The asks: a verb, the expert it fires, the connector the code uses, where it goes.
 //     `advice:true` = an expert answers, and that answer flows back to Dylan.
 const ACTS = [
+  // Dempsey comes first: his advice is the one shown in words when it flows back (see FEATURED below).
+  {say:"..trainer: my jab keeps dropping",       name:"Dempsey",   who:"..trainer · coach",    c:"#a78bfa", conn:"your notes",  dest:"vault",   advice:true, featured:true},
   {say:"..advise coffee: why is my V60 bitter?", name:"Kulczycki", who:"..brewer · coach",     c:"#fbbf24", conn:"your notes",  dest:"vault",   advice:true},
   {say:"..crooner round: late night picks",      name:"Mancuso",   who:"..crooner · selector", c:"#22d3ee", conn:"Spotify API", dest:"spotify", advice:true},
   {say:"..song: 5 stars, add to Late Night",     name:"✦ Atlas",   who:"..song",               c:"#22d3ee", conn:"Spotify API", dest:"spotify"},
   {say:"..watch: next in my bundles playlist",   name:"✦ Atlas",   who:"..watch",              c:"#e879f9", conn:"YouTube API", dest:"youtube"},
   {say:"..scout: ramen near Nishiki market",     name:"Bourdain",  who:"..scout · scout",      c:"#f472b6", conn:"Maps links",  dest:"maps",    advice:true},
 ];
+// The featured advice, in Dempsey's voice: short and steady, one fault and one cue, then one question.
+const FEATURED = ["One fix: bring the rear hand home after the jab.", "Drill: jab-cross, 3 rounds, freeze on the return.", "How did round 1 feel?"];
 // 2d. Where asks end up: the rows (lanes) each tile covers.
 const DESTS = [
-  {key:"vault",   rows:[0],   logo:"obsidian",   name:"Your vault",  sub:"reads your own notes first",  c:"#a78bfa"},
-  {key:"spotify", rows:[1,2], logo:"spotify",    name:"Spotify",     sub:"playlists · saved songs",     c:"#1ed760"},
-  {key:"youtube", rows:[3],   logo:"youtube",    name:"YouTube",     sub:"learning playlists",          c:"#ff5a52"},
-  {key:"maps",    rows:[4],   logo:"googlemaps", name:"Google Maps", sub:"route links · optional",      c:"#60a5fa", pale:true},
+  {key:"vault",   rows:[0,1], logo:"obsidian",   name:"Your vault",  sub:"reads your own notes first",  c:"#a78bfa"},
+  {key:"spotify", rows:[2,3], logo:"spotify",    name:"Spotify",     sub:"playlists · saved songs",     c:"#1ed760"},
+  {key:"youtube", rows:[4],   logo:"youtube",    name:"YouTube",     sub:"learning playlists",          c:"#ff5a52"},
+  {key:"maps",    rows:[5],   logo:"googlemaps", name:"Google Maps", sub:"route links · optional",      c:"#60a5fa", pale:true},
 ];
 // 2e. The engine's parts, in the order a note meets them: [name, what it settles].
 const GATES = [["whoami","author"],["template","shape"],["schema","checked"],["layout","wing"],["guard","privacy"],["push","GitHub"]];
@@ -116,7 +120,7 @@ const AGAP = 1.26;        // seconds between two asks leaving Dylan (3 gaps: ask
 const TRAIL = 150;        // length of a motion trail in pixels
 // y of kind i's folder row in Obsidian. The first topic is opened up to show its wings, so the rows after it sit 20px lower.
 const ROW_Y = i => i===0 ? 296 : i<9 ? 316+i*25 : 558+(i-9)*46;
-const ACT_Y = i => 756 + i*42;                      // y of ask lane i
+const ACT_Y = i => 752 + i*35;                      // y of ask lane i
 
 // ---------- 4. Small helpers ----------
 const svg = document.getElementById("s");
@@ -207,7 +211,7 @@ for (let n = 0; n*GAP <= T; n++){
   const p = onTrunk ? trunk.getPointAtLength(s) : k.path.getPointAtLength(s - TRUNK_LEN);
   live.push({k, s, onTrunk, x:p.x, y:p.y});
 }
-const AORDER = [0,1,3,2,4];
+const AORDER = [0,2,4,1,3,5];
 const asks = [], advice = [];                    // asks on their way out / advice on its way back
 for (let n = 0; DETAIL && n*AGAP + GAP/2 <= T; n++){
   const a = ACTS[AORDER[n % AORDER.length]];
@@ -240,9 +244,17 @@ if (DETAIL) txt(40,716,"OR ASK YOUR TEAM",10,GOLD,{"font-weight":700,"letter-spa
 if (DETAIL) ACTS.forEach((a,n)=>{
   const mine = asks.filter(m=>m.a===a && m.onTrunk);
   const lit = mine.length ? 1 - mine[0].s/TRUNK_LEN*.6 : 0;
-  txt(40,740+n*22,a.say,10,lit?a.c:"#64748b",{opacity:lit?(.45+lit*.55):.75,"font-weight":lit?700:400});
-  if (lit) txt(27,740+n*22,"›",11,a.c,{"font-weight":700,opacity:lit});
+  txt(40, 738+n*20,a.say,10,lit?a.c:"#64748b",{opacity:lit?(.45+lit*.55):.75,"font-weight":lit?700:400});
+  if (lit) txt(27, 738+n*20,"›",11,a.c,{"font-weight":700,opacity:lit});
 });
+// The featured advice card, under the asks: bright while Dempsey's answer is on its way back.
+if (DETAIL){
+  const on = advice.some(n=>n.a.featured), o = on ? 1 : .4;
+  el("rect",{x:40,y:866,width:306,height:86,rx:10,fill:GOLD,"fill-opacity":on?.1:.03,stroke:GOLD,"stroke-width":on?1.6:1,"stroke-dasharray":on?"none":"4 4",opacity:o});
+  txt(54,885,"Dempsey",11.5,"#a78bfa",{"font-weight":700,opacity:o});
+  txt(112,885,"· striking coach, on your form",9,"#7c8aa5",{opacity:o});
+  FEATURED.forEach((line,n)=>txt(54,904+n*15,line,9.5,n===2?"#94a3b8":GOLD,{opacity:o,"font-weight":n===2?400:700}));
+}
 // Dylan glows gold while advice is arriving.
 const gotAdvice = near(advice, X.trunk0, 90);
 el("circle",{cx:X.you,cy:MID,r:46,fill:"#0d1424",stroke:gotAdvice>0?GOLD:"#4ade80","stroke-width":1.6+gotAdvice*1.6,"stroke-dasharray":"5 4"});
@@ -397,7 +409,7 @@ txt(X.eng0,721,"connectors",11,"#e5e7eb",{"font-weight":700});
 txt(X.eng1,721,"each one optional",9.5,"#7c8aa5",{"text-anchor":"end"});
 el("rect",{x:X.eng0,y:730,width:X.eng1-X.eng0,height:220,rx:12,fill:"none",stroke:CYAN,"stroke-width":1.2,"stroke-dasharray":"2 6"});
 DESTS.forEach(d=>{
-  const ys = d.rows.map(ACT_Y), y0 = ys[0]-16, y1 = ys[ys.length-1]+16, mine = asks.filter(n=>n.a.dest===d.key);
+  const ys = d.rows.map(ACT_Y), y0 = ys[0]-14, y1 = ys[ys.length-1]+14, mine = asks.filter(n=>n.a.dest===d.key);
   const lit = near(mine, WX, 110), n = ACTS.filter(a=>a.dest===d.key).reduce((t,a)=>t+(a.count||0),0);
   el("rect",{x:WX,y:y0,width:WW,height:y1-y0,rx:8,fill:d.c,"fill-opacity":.06+lit*.3,stroke:d.c,"stroke-width":1.2+lit,opacity:d.pale?.6:1});
   icon(d.logo, WX+16, (y0+y1)/2-7, 14, d.c, d.pale?.7:1);
@@ -407,7 +419,7 @@ DESTS.forEach(d=>{
   d.rows.forEach(r=>el("circle",{cx:WX,cy:ACT_Y(r),r:4,fill:"#0a0f1c",stroke:ACTS[r].c,"stroke-width":2}));
 });
 // "Your vault" really is the Obsidian window above: a dashed link says so.
-el("path",{d:`M${WX+WW/2},${ACT_Y(0)-16} V680`,stroke:"#a78bfa","stroke-width":1.2,"stroke-dasharray":"3 4",opacity:.7});
+el("path",{d:`M${WX+WW/2},${ACT_Y(0)-14} V680`,stroke:"#a78bfa","stroke-width":1.2,"stroke-dasharray":"3 4",opacity:.7});
 
 // ---------- 14. Insights, the fifth station: vault -> Databricks -> Insights back ----------
 // Only Shared and Household feed it. Personal and Private stop at a red mark: no export.
