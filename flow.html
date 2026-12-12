@@ -15,8 +15,8 @@
   (Earlier rounds are kept as pictures only: atlas-flow-option-A/B.png, atlas-flow-v3.png.)
 -->
 <html><head>
-<!-- Atlas in motion (public copy of the "Animate notes flowing through Atlas" thread's atlas-flow.html, 12 Dec 2026):
-     notes flowing from the owner through ✦ Atlas to the vault. --><meta charset="utf-8"><title>Atlas in motion</title>
+<!-- Atlas flow, shown inside the home page (iframe) and openable on its own. A copy of the "Animate notes
+     flowing through Atlas" thread's atlas-flow.html; refresh it with make_motion.py, never edit by hand. --><meta charset="utf-8"><title>Atlas flow</title>
 <meta name="claude:search" content="Atlas flow is an animated diagram of a personal notes system. Coloured note cards travel from a person on the left, through an AI router and fixed topic lanes, into folders of an Obsidian vault on the right. A Simple and Detailed switch changes how much is shown; the Detailed view adds expert advice, a tool stack drawn as gears, and a data loop to Databricks. Dark navy background, neon dashed lines, monospace type.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The typeface of the Landscape (JetBrains Mono). If it cannot load, the browser uses its own monospace font. -->
@@ -31,10 +31,7 @@
   #bar button.on{color:#0a0f1c;background:#22d3ee;border:1px solid #22d3ee;font-weight:700}
   #bar button:focus-visible{outline:2px solid #e8825f;outline-offset:2px}
   body{position:relative}
-</style>
-<link rel="stylesheet" href="css/atlas.css"></head><body>
-  <!-- The top bar, the same on every page. -->
-  <div class="site-bar" role="navigation" aria-label="Atlas pages"><a class="mark" href="index.html"><b>✦</b> Atlas</a><a href="index.html">Home</a><a href="motion.html" aria-current="page">In motion</a><a href="story.html">The Atlas way</a><a href="features.html">What it can do</a><a href="privacy.html">Privacy</a></div>
+</style></head><body>
 <div id="bar"><button id="b-simple">Simple</button><button id="b-detailed">Detailed</button><button id="b-speed" aria-label="Change the speed of the flow">1×</button><button id="b-pause" aria-label="Pause or play">Pause</button></div>
 <svg id="s" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-label="Atlas flow: notes travel from you, through Claude's intuition and deterministic routing, into your Obsidian vault"></svg>
 <script>
